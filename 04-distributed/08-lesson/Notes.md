@@ -25,5 +25,3 @@ How would you test this in a controlled experiment?
 Admit ten of thirty requests and reject the rest. A full bucket receives one simultaneous burst. No time passes for refill. Compare the result with the baseline and record the assumption most likely to fail in production.
 
 Run this simplified model with Node.js. Change one argument at a time. Compare the result with the browser and explain a real-world limit of the calculation.
-
-https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/429

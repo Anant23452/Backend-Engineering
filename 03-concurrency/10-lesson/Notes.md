@@ -25,5 +25,3 @@ How would you test this in a controlled experiment?
 Keep both reads identical through a committed increase of 60. A second transaction commits a change between two reads. The reader performs no writes. Mode 0 uses fresh statement snapshots. Compare the result with the baseline and record the assumption most likely to fail in production.
 
 Run this simplified model with Node.js. Change one argument at a time. Compare the result with the browser and explain a real-world limit of the calculation.
-
-https://www.postgresql.org/docs/current/transaction-iso.html

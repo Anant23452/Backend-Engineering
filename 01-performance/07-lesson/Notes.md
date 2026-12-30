@@ -25,5 +25,3 @@ What is the difference between queue length and work in the system?
 Work in the system includes active service. The queue contains only waiting jobs. Multiply throughput by the corresponding average time for each population.
 
 The model prints 20, 100 and 200 ms, then unstable. Compare with an observed worker by recording enqueue, start and finish timestamps. Explain why constant arrivals and fixed service times could produce much less waiting.
-
-https://sre.google/sre-book/handling-overload/

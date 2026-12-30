@@ -185,9 +185,5 @@ CPU profileRequest trace
 
 Rewrite rank immediatelyInspect its callees
 Revision · Trace one request to find the slow step. Profile repeated work to find busy functions. Verify the fix under comparable load.
-Reconstructed lesson based on the supplied outline and project examples. Timings are simulated except for the labeled Node.js run.
 
-Further reading　 OpenTelemetry traces　 Node.js CPU profiles　 Chrome Performance
-
-Previous
-Mark complete
+Timings are simulated except for the labeled Node.js run.

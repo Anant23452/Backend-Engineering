@@ -25,5 +25,3 @@ How would you test this in a controlled experiment?
 Find the fewest workers to avoid backlog at 90 jobs per second. An empty queue receives a steady stream for ten seconds. Workers process 20 jobs per second each. Compare the result with the baseline and record the assumption most likely to fail in production.
 
 Run this simplified model with Node.js. Change one argument at a time. Compare the result with the browser and explain a real-world limit of the calculation.
-
-https://www.rabbitmq.com/tutorials/tutorial-two-javascript

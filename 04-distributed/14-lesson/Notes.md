@@ -25,5 +25,3 @@ How would you test this in a controlled experiment?
 Handle 700 requests per second at no more than 70 percent utilization with the fewest nodes. Each node has a measured hypothetical capacity of 100 requests per second. Assume linear scaling and uniform traffic. Compare the result with the baseline and record the assumption most likely to fail in production.
 
 Run this simplified model with Node.js. Change one argument at a time. Compare the result with the browser and explain a real-world limit of the calculation.
-
-https://sre.google/sre-book/monitoring-distributed-systems/

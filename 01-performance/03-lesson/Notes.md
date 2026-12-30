@@ -25,5 +25,3 @@ Why rebuild the list after an $in query?
 The database can return an arbitrary order and a unique profile only once. Map over the original sequence to keep duplicates and missing positions.
 
 Replace rows with a projected users.find({ _id: { $in: unique } }).toArray() using the correct ID type. Use String(row._id) as the Map key for ObjectIds. Test with a deleted user and two identical senders. Expect B, A, B, Deleted in that order.
-
-https://github.com/graphql/dataloader

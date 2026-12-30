@@ -25,5 +25,3 @@ How would you test this in a controlled experiment?
 Apply 20 increments without losing any. All unsafe operations read 10 before any write. Atomic mode applies every increment once. Compare the result with the baseline and record the assumption most likely to fail in production.
 
 Run this simplified model with Node.js. Change one argument at a time. Compare the result with the browser and explain a real-world limit of the calculation.
-
-https://www.mongodb.com/docs/manual/core/write-operations-atomicity/

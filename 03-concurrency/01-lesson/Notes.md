@@ -25,5 +25,3 @@ How would you test this in a controlled experiment?
 Finish 12 reads within 240 ms using the smallest concurrency. Independent 80 ms reads in equal waves. No upstream contention. Compare the result with the baseline and record the assumption most likely to fail in production.
 
 Run this simplified model with Node.js. Change one argument at a time. Compare the result with the browser and explain a real-world limit of the calculation.
-
-https://nodejs.org/en/learn/asynchronous-work/dont-block-the-event-loop

@@ -25,5 +25,3 @@ What happens when a popular key expires?
 Many clients may miss simultaneously. Coalesce concurrent fills, stagger expiry across keys and protect the source with bounded demand.
 
 Expect miss, hit, miss, hit. Change the input version after time 10 and check the next lookup. In Redis inspect INFO stats over two snapshots. Server-wide keyspace counters can mix workloads, so record application-level metrics per operation too.
-
-https://redis.io/docs/latest/commands/info/

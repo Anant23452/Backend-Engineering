@@ -25,5 +25,3 @@ How would you test this in a controlled experiment?
 Respond within 50 ms for a two-second job. Durable acceptance takes 30 ms. Processing begins immediately after acceptance. Compare the result with the baseline and record the assumption most likely to fail in production.
 
 Run this simplified model with Node.js. Change one argument at a time. Compare the result with the browser and explain a real-world limit of the calculation.
-
-https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/202

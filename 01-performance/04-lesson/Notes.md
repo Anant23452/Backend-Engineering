@@ -25,5 +25,3 @@ Can the room-first index sort all rooms globally by time?
 Generally no. Time order restarts in each room. A query across all rooms needs an appropriate global ordering strategy.
 
 The small JS example checks ordering only and prints 99, 97, 95. In a disposable mongosh collection run db.messages.createIndex({roomId:1,createdAt:-1,_id:-1}). Compare db.messages.find({roomId:7}).sort({createdAt:-1,_id:-1}).limit(20).explain("executionStats") before and after on populated test data.
-
-https://www.mongodb.com/docs/manual/reference/explain-results/

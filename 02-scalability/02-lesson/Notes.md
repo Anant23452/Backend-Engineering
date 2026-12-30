@@ -25,5 +25,3 @@ How would you test this in a controlled experiment?
 Reach everyone with at least three servers. 120 connected recipients evenly distributed in expectation. Adapter 1 forwards to all servers. No network loss. Compare the result with the baseline and record the assumption most likely to fail in production.
 
 Run this simplified model with Node.js. Change one argument at a time. Compare the result with the browser and explain a real-world limit of the calculation.
-
-https://socket.io/docs/v4/using-multiple-nodes/

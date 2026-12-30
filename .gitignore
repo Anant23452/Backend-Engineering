@@ -1,3 +1,4 @@
 backend-progress*.json
 *.cpuprofile
 .env*
+node_modules/

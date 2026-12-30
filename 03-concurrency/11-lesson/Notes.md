@@ -25,5 +25,3 @@ How would you test this in a controlled experiment?
 Prevent a stale overwrite despite a 200 ms pause. Lease lasts 100 ms. After expiry another owner writes first. Fencing rejects any lower token. Compare the result with the baseline and record the assumption most likely to fail in production.
 
 Run this simplified model with Node.js. Change one argument at a time. Compare the result with the browser and explain a real-world limit of the calculation.
-
-https://redis.io/docs/latest/develop/clients/patterns/distributed-locks/

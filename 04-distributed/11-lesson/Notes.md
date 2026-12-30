@@ -25,5 +25,3 @@ How would you test this in a controlled experiment?
 Release all 12 reservations exactly once. Shipping failed for all orders. Only inventory compensation is shown. Repeated releases are harmless. Compare the result with the baseline and record the assumption most likely to fail in production.
 
 Run this simplified model with Node.js. Change one argument at a time. Compare the result with the browser and explain a real-world limit of the calculation.
-
-https://microservices.io/patterns/data/saga.html

@@ -25,5 +25,3 @@ How would you test this in a controlled experiment?
 Find the earliest fresh read with 250 ms lag. Version 2 commits at zero and reaches the reader after the selected lag. Compare the result with the baseline and record the assumption most likely to fail in production.
 
 Run this simplified model with Node.js. Change one argument at a time. Compare the result with the browser and explain a real-world limit of the calculation.
-
-https://www.mongodb.com/docs/manual/core/read-isolation-consistency-recency/

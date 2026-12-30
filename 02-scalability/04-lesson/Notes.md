@@ -25,5 +25,3 @@ How would you test this in a controlled experiment?
 Use eight nodes with at most 100 writes per primary and 150 reads per copy. 400 writes and 1,200 reads per second. Uniform keys. Reads use all copies including primaries. Ignore replication cost. Compare the result with the baseline and record the assumption most likely to fail in production.
 
 Run this simplified model with Node.js. Change one argument at a time. Compare the result with the browser and explain a real-world limit of the calculation.
-
-https://www.mongodb.com/docs/manual/sharding/

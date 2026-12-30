@@ -25,5 +25,3 @@ How would you test this in a controlled experiment?
 Complete 12 uploads in 400 ms without exceeding the provider limit. 100 ms per upload. Provider allows three concurrent jobs. Compare the result with the baseline and record the assumption most likely to fail in production.
 
 Run this simplified model with Node.js. Change one argument at a time. Compare the result with the browser and explain a real-world limit of the calculation.
-
-https://www.postgresql.org/docs/current/explicit-locking.html

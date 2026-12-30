@@ -25,5 +25,3 @@ How would you test this in a controlled experiment?
 Finish a 150 ms wait and preparation within 150 ms. One remote wait plus 60 ms of independent local preparation. Overlap 1 starts both immediately. Compare the result with the baseline and record the assumption most likely to fail in production.
 
 Run this simplified model with Node.js. Change one argument at a time. Compare the result with the browser and explain a real-world limit of the calculation.
-
-https://nodejs.org/en/learn/asynchronous-work/dont-block-the-event-loop

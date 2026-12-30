@@ -25,5 +25,3 @@ How would you test this in a controlled experiment?
 Keep both servers at or below capacity at 150 requests per second. Capacities are 120 and 60 requests per second. Split by weight with no routing overhead. Compare the result with the baseline and record the assumption most likely to fail in production.
 
 Run this simplified model with Node.js. Change one argument at a time. Compare the result with the browser and explain a real-world limit of the calculation.
-
-https://nginx.org/en/docs/http/load_balancing.html

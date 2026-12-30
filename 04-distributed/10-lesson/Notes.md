@@ -25,5 +25,3 @@ How would you test this in a controlled experiment?
 Reserve 20 slots for healthy routes while allowing ten stuck calls. Thirty total slots. The dependency has a separate cap. The breaker has not opened yet. Compare the result with the baseline and record the assumption most likely to fail in production.
 
 Run this simplified model with Node.js. Change one argument at a time. Compare the result with the browser and explain a real-world limit of the calculation.
-
-https://learn.microsoft.com/en-us/azure/architecture/patterns/circuit-breaker

@@ -25,5 +25,3 @@ How would you test this in a controlled experiment?
 Serve all sessions across at least four instances. 120 requests spread uniformly. One instance holds the session. Values are expected counts. Shared store 1 is healthy. Compare the result with the baseline and record the assumption most likely to fail in production.
 
 Run this simplified model with Node.js. Change one argument at a time. Compare the result with the browser and explain a real-world limit of the calculation.
-
-https://www.mongodb.com/docs/manual/

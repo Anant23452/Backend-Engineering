@@ -25,5 +25,3 @@ How would you test this in a controlled experiment?
 Commit ten independent increments without any retries. All optimistic editors start at version 1 with no retries. Lock-first editors reread under the lock before saving. Compare the result with the baseline and record the assumption most likely to fail in production.
 
 Run this simplified model with Node.js. Change one argument at a time. Compare the result with the browser and explain a real-world limit of the calculation.
-
-https://www.postgresql.org/docs/current/explicit-locking.html

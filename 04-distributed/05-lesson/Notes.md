@@ -25,5 +25,3 @@ How would you test this in a controlled experiment?
 Recover the ten unfinished items from 20 deliveries. The worker processes half the batch and acknowledges completed items before disconnecting. Early mode acknowledges the entire batch first. Compare the result with the baseline and record the assumption most likely to fail in production.
 
 Run this simplified model with Node.js. Change one argument at a time. Compare the result with the browser and explain a real-world limit of the calculation.
-
-https://www.rabbitmq.com/docs/confirms

@@ -25,5 +25,3 @@ How would you test this in a controlled experiment?
 Keep three attempts but limit downstream calls to three. Every attempt fails and the deadline is long enough to exhaust nested retry loops. The initial call counts. Compare the result with the baseline and record the assumption most likely to fail in production.
 
 Run this simplified model with Node.js. Change one argument at a time. Compare the result with the browser and explain a real-world limit of the calculation.
-
-https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/

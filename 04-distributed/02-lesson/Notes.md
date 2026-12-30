@@ -25,5 +25,3 @@ How would you test this in a controlled experiment?
 Prevent overselling with five isolated writers. One authoritative booking wins. Each isolated writer otherwise accepts one stale copy of the same seat. Compare the result with the baseline and record the assumption most likely to fail in production.
 
 Run this simplified model with Node.js. Change one argument at a time. Compare the result with the browser and explain a real-world limit of the calculation.
-
-https://www.allthingsdistributed.com/2008/12/eventually_consistent.html

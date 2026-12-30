@@ -25,5 +25,3 @@ Why does a faster parallel branch sometimes save nothing?
 The response waits for the last required branch. Shortening the earlier one leaves the completion time unchanged.
 
 Instrument an Express handler with performance.now() at entry and the response finish event. Record aborted requests separately. Compare 100 identical calls before and after a change. The sample above prints 850.
-
-https://sre.google/sre-book/monitoring-distributed-systems/

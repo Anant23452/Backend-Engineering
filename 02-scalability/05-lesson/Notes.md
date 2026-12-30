@@ -25,5 +25,3 @@ How would you test this in a controlled experiment?
 Keep origin requests at ten or fewer with the original 200 ms penalty. 20 ms edge cost plus the origin penalty on misses. One origin fetch for each miss. Compare the result with the baseline and record the assumption most likely to fail in production.
 
 Run this simplified model with Node.js. Change one argument at a time. Compare the result with the browser and explain a real-world limit of the calculation.
-
-https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching

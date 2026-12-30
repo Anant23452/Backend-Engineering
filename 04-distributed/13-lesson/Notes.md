@@ -25,5 +25,3 @@ How would you test this in a controlled experiment?
 Find the fewest nodes that can survive one failure without dropping traffic. 250 requests per second, 100 per healthy node, instant redistribution and no shared dependency failures. Compare the result with the baseline and record the assumption most likely to fail in production.
 
 Run this simplified model with Node.js. Change one argument at a time. Compare the result with the browser and explain a real-world limit of the calculation.
-
-https://sre.google/sre-book/handling-overload/

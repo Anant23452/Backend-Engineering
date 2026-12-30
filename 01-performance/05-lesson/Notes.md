@@ -25,5 +25,3 @@ Why avoid creating MongoClient inside each route?
 Every client manages its own pools. Repeated construction can create excess sockets and connection setup work across requests.
 
 The last jobs wait 100 ms. In a Node test service create one MongoClient(uri, {maxPoolSize:8, waitQueueTimeoutMS:200}) at startup and close it during shutdown. Compare the driver’s checkout events with query timings at a fixed concurrency.
-
-https://www.mongodb.com/docs/drivers/node/current/connect/connection-options/connection-pools/
