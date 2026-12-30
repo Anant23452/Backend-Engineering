@@ -2,3 +2,5 @@ backend-progress*.json
 *.cpuprofile
 .env*
 node_modules/
+devtinder-lab.json
+devtinder-lab.json.tmp

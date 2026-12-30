@@ -1,5 +1,34 @@
 # Rate limiting and throttling
 
+[Open the full interactive lesson](https://anant23452.github.io/Backend-Engineering/#m4-l8)
+
+Alice taps Send once. A reconnect bug resubmits the same action 30 times. Bob opens the same room and waits for history. The chat servers are healthy, but all their database connections are busy. Why should one user’s burst decide whether another person can open a conversation?
+
+The goal of this lesson is to build a policy you can explain in numbers. We will start with a counter, break it at a minute boundary, move traffic across two workers, then implement an atomic token bucket in Redis. The examples are proposed DevTinder policies. Tune real limits with measured traffic.
+
+## Lesson guide
+
+- Part A — What exactly are we limiting?
+- Part B — Four algorithms through the same workload
+- Part C — Move from one Node process to multiple servers
+- Part D — Return a useful decision
+- Part E — Operate and explain the policy
+
+## Local lab
+
+Run these commands from the lesson’s code folder. Use Node.js 22 or later.
+
+Run the local model with `node bucket.mjs`. For the shared version, start a disposable local Redis 7 instance on port 6379, then run the commands below.
+
+```sh
+npm install redis@4
+node shared.mjs
+```
+
+Two connections share one allowance. Expect three accepted attempts for Alice and one for Bob when the initial burst completes in under ten seconds.
+
+## Previous practice scenario
+
 Fair access to an expensive route
 
 One student repeatedly requests AI plans. Other students wait and the provider quota disappears.

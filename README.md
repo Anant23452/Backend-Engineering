@@ -11,8 +11,11 @@ Open **index.html** in a browser. The complete course runs offline without depen
 | Concurrency and reliability | 11 | [Concurrency](index.html#m3-l1) |
 | Distributed systems and resilience | 14 | [Consistency](index.html#m4-l1) |
 
-The course follows 35 original teaching replies. The three subjects studied separately in the playlist have practice lessons in Module 4. Open any topic for its explanations, diagrams, simulations and lab. Choose Questions to test yourself. The overview includes the skills flowchart and the revision deck.
+All 38 chapters include inline examples and practice. The three new Module 4 lessons follow one DevTinder chat message through storage, delivery, overload and recovery. Open any topic for its explanations, diagrams, simulations and lab. Choose Questions to test yourself. The overview includes the skills flowchart and the revision deck.
 
+- [Service communication](https://anant23452.github.io/Backend-Engineering/#m4-l3) follows a message and notification job through a simulated worker crash. Try [jobs.mjs](04-distributed/03-lesson/code/jobs.mjs).
+- [Rate limiting and throttling](https://anant23452.github.io/Backend-Engineering/#m4-l8) compares calendar windows, rolling logs and token buckets. Try the [two-client Redis lab](04-distributed/08-lesson/Notes.md).
+- [Timeouts, retries and exponential backoff](https://anant23452.github.io/Backend-Engineering/#m4-l9) models lost acknowledgements, jitter and deadlines. Run the [local HTTP experiments](04-distributed/09-lesson/Notes.md).
 - [Distributed locks](https://anant23452.github.io/Backend-Engineering/#m3-l11) covers leases, token-checked release, fencing, Redlock and the Node.js implementation.
 - [CAP and PACELC](https://anant23452.github.io/Backend-Engineering/#m4-l2) lets you partition the network, acknowledge an edit, and compare reads from the isolated server.
 - [Revision and progress backup](https://anant23452.github.io/Backend-Engineering/#review) supports a second pass and JSON export and restore.
