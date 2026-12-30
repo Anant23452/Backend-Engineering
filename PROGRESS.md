@@ -1,0 +1,1 @@
+All 38 lessons from Modules 1–4 are available. Later modules are reserved. Study progress is kept separately on each device.
