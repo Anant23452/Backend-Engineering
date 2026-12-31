@@ -11,9 +11,13 @@ Open **index.html** in a browser. The complete course runs offline without a net
 | Concurrency and reliability | 11 | [Concurrency](index.html#m3-l1) |
 | Distributed systems and resilience | 14 | [Consistency](index.html#m4-l1) |
 | Database engineering | 12 | [SQL vs. NoSQL](index.html#m5-l1) |
-| API design and communication | 3 of 12 | [HTTP and HTTPS](index.html#m6-l1) |
+| API design and communication | 12 | [HTTP and HTTPS](index.html#m6-l1) |
 
-## Guided backend implementation
+## Practice in the browser
+
+[Start PairDesk](https://anant23452.github.io/Backend-Engineering/#practice-m6-l6). Choose Practice to the left of Lesson in any of the 62 chapters. Change the dummy input, fix the JavaScript and run the built-in cases. Your progress stays in this browser. No downloads, accounts or setup are required.
+
+## Optional Node.js implementation
 
 [Open the workshop](https://anant23452.github.io/Backend-Engineering/#studio) or read [PairDesk](PairDesk/README.md). Use Node.js 24. The course and SQL playground work offline. The local HTTP and socket tests run in Node on your own machine. GitHub Pages hosts only static files.
 
@@ -23,13 +27,23 @@ node lab.cjs test
 node lab.cjs serve
 ```
 
-The workshop includes [15 checked exercises](PairDesk/TICKETS.md) and [38 earlier assignments](FIELDWORK.md). Use the revision export to back up your notes, drafts and imported local check results. Keep backups private.
+The workshop includes [24 checked exercises](PairDesk/TICKETS.md) and [38 earlier assignments](FIELDWORK.md). Use the revision export to back up your notes, drafts and imported local check results. Keep backups private.
 
 ## API Design and Communication
 
 1. [HTTP and HTTPS internals](https://anant23452.github.io/Backend-Engineering/#m6-l1) — Follow a multilingual response through a proxy and debug the length of its encoded body.
 2. [TCP, UDP and QUIC](https://anant23452.github.io/Backend-Engineering/#m6-l2) — Read split UTF-8 frames correctly and distinguish transport delivery from a database acknowledgement.
 3. [REST API design principles](https://anant23452.github.io/Backend-Engineering/#m6-l3) — Design a retry-safe create, follow Location and distinguish a duplicate from a conflict.
+
+4. [GraphQL](https://anant23452.github.io/Backend-Engineering/#m6-l4) — Serve the fields a screen asks for, batch author lookups and keep private rooms private.
+5. [gRPC and Protocol Buffers](https://anant23452.github.io/Backend-Engineering/#m6-l5) — Trace a typed service call, protect field numbers and propagate a shrinking deadline.
+6. [WebSockets, SSE and long polling](https://anant23452.github.io/Backend-Engineering/#m6-l6) — Disconnect Bob, send messages and rebuild one ordered chat history on reconnect.
+7. [API versioning](https://anant23452.github.io/Backend-Engineering/#m6-l7) — Serve two mobile app versions from one write path and rehearse a reversible migration.
+8. [API gateway](https://anant23452.github.io/Backend-Engineering/#m6-l8) — Route requests by method and path, isolate failures and protect the response budget.
+9. [Request validation and error handling](https://anant23452.github.io/Backend-Engineering/#m6-l9) — Turn bad inputs into stable, actionable errors and preserve a safe retry path.
+10. [API contracts and documentation](https://anant23452.github.io/Backend-Engineering/#m6-l10) — Turn an inbox promise into an OpenAPI operation, then catch a response that breaks an old client.
+11. [Webhooks and reliable delivery](https://anant23452.github.io/Backend-Engineering/#m6-l11) — Process a duplicate payment event once and recover when the acknowledgement disappears.
+12. [API testing and contract testing](https://anant23452.github.io/Backend-Engineering/#m6-l12) — Catch a broken provider, reproduce a retry and prove one durable write and one visible event.
 
 ## Database Engineering
 
@@ -50,7 +64,7 @@ The 12 lessons pair a DevTinder case with an editable SQLite lab, a model, a num
 
 ## Earlier case studies
 
-All 53 available chapters include inline examples and practice. Three Module 4 lessons follow one DevTinder chat message through storage, delivery, overload and recovery. Open any topic for its explanations, diagrams, simulations and lab. Choose Questions to test yourself. The overview includes the skills flowchart and the revision deck.
+All 62 available chapters include inline examples and practice. Three Module 4 lessons follow one DevTinder chat message through storage, delivery, overload and recovery. Open any topic for its explanations, diagrams, simulations and lab. Choose Questions to test yourself. The overview includes the skills flowchart and the revision deck.
 
 - [Service communication](https://anant23452.github.io/Backend-Engineering/#m4-l3) follows a message and notification job through a simulated worker crash. Try [jobs.mjs](04-distributed/03-lesson/code/jobs.mjs).
 - [Rate limiting and throttling](https://anant23452.github.io/Backend-Engineering/#m4-l8) compares calendar windows, rolling logs and token buckets. Try the [two-client Redis lab](04-distributed/08-lesson/Notes.md).

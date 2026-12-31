@@ -6,13 +6,13 @@ const {open,loader}=require('./database.cjs')
 const {createServer}=require('./server.cjs')
 const check=require('./checks.cjs')
 const folder=join(__dirname,'work')
-const ids=Array.from({length:15},(_,i)=>String(i+1).padStart(2,'0'))
+const ids=Array.from({length:24},(_,i)=>String(i+1).padStart(2,'0'))
 const [command='help',arg]=process.argv.slice(2)
 const id=arg?.padStart(2,'0')
 const path=n=>join(folder,n+'.cjs')
 const mkdir=()=>fs.mkdirSync(folder,{recursive:true})
 function ensure(n){
- if(!ids.includes(n))throw Error('Choose one exercise from 01 to 15')
+ if(!ids.includes(n))throw Error('Choose one exercise from 01 to 24')
 }
 function work(n){
  ensure(n)
@@ -51,7 +51,7 @@ async function main(){
    console.log('Import work/results.json into the course project page.')
   }
  }else if(command==='serve'){
-  if(id&&!['01','02','03','04','05','07','08','13','15'].includes(id))throw Error('This ticket is a standalone drill. Use check instead.')
+  if(id&&Number(id)<16&&!['01','02','03','04','05','07','08','13','15'].includes(id))throw Error('This ticket is a standalone drill. Use check instead.')
   const load=id?work(id):loader()
   mkdir()
   const file=join(folder,id?'trial-'+id+'.db':'demo.db')

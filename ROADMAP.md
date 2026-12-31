@@ -70,15 +70,15 @@
 1. [HTTP and HTTPS internals](https://anant23452.github.io/Backend-Engineering/#m6-l1) — Follow a multilingual response through a proxy and debug the length of its encoded body.
 2. [TCP, UDP and QUIC](https://anant23452.github.io/Backend-Engineering/#m6-l2) — Read split UTF-8 frames correctly and distinguish transport delivery from a database acknowledgement.
 3. [REST API design principles](https://anant23452.github.io/Backend-Engineering/#m6-l3) — Design a retry-safe create, follow Location and distinguish a duplicate from a conflict.
-4. GraphQL (planned)
-5. gRPC and Protocol Buffers (planned)
-6. WebSockets, SSE and long polling (planned)
-7. API versioning (planned)
-8. API gateway (planned)
-9. Request validation and error handling (planned)
-10. API contracts and documentation (planned)
-11. Webhooks and reliable delivery (planned)
-12. API testing and contract testing (planned)
+4. [GraphQL](https://anant23452.github.io/Backend-Engineering/#m6-l4) — Serve the fields a screen asks for, batch author lookups and keep private rooms private.
+5. [gRPC and Protocol Buffers](https://anant23452.github.io/Backend-Engineering/#m6-l5) — Trace a typed service call, protect field numbers and propagate a shrinking deadline.
+6. [WebSockets, SSE and long polling](https://anant23452.github.io/Backend-Engineering/#m6-l6) — Disconnect Bob, send messages and rebuild one ordered chat history on reconnect.
+7. [API versioning](https://anant23452.github.io/Backend-Engineering/#m6-l7) — Serve two mobile app versions from one write path and rehearse a reversible migration.
+8. [API gateway](https://anant23452.github.io/Backend-Engineering/#m6-l8) — Route requests by method and path, isolate failures and protect the response budget.
+9. [Request validation and error handling](https://anant23452.github.io/Backend-Engineering/#m6-l9) — Turn bad inputs into stable, actionable errors and preserve a safe retry path.
+10. [API contracts and documentation](https://anant23452.github.io/Backend-Engineering/#m6-l10) — Turn an inbox promise into an OpenAPI operation, then catch a response that breaks an old client.
+11. [Webhooks and reliable delivery](https://anant23452.github.io/Backend-Engineering/#m6-l11) — Process a duplicate payment event once and recover when the acknowledgement disappears.
+12. [API testing and contract testing](https://anant23452.github.io/Backend-Engineering/#m6-l12) — Catch a broken provider, reproduce a retry and prove one durable write and one visible event.
 
 ### Planned modules
 - 7. Backend Security (12)

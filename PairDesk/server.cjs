@@ -37,6 +37,28 @@ function createServer(db,load,{log=false}={}){
       }
       const user=Number(req.headers['x-demo-user']??url.searchParams.get('as'))
       if(![1,2,3].includes(user))return fail(400,'Choose X-Demo-User 1, 2 or 3')
+      // The optional workshop passes fictional values through the same decision
+      // functions as the browser. Only the bundled functions are executed here.
+      const ticket = /^\/practice\/(1[6-9]|2[0-4])$/.exec(path)
+      if (ticket) {
+        if (req.method !== 'POST') return fail(405,'Use POST',{Allow:'POST'})
+        if (req.headers['content-type']?.split(';')[0].trim() !== 'application/json')
+          return fail(415,'Use JSON')
+        const chunks = []
+        let count = 0
+        for await (const chunk of req) {
+          count += chunk.length
+          if (count > 8192) return fail(413,'Sample too large')
+          chunks.push(chunk)
+        }
+        let input
+        try { input = JSON.parse(Buffer.concat(chunks).toString('utf8')) }
+        catch { return fail(400,'Invalid JSON') }
+        const fn = load(Number(ticket[1]))
+        try { return reply(200,{result:fn(input)}) }
+        catch { return fail(422,'Check fixture fields') }
+      }
+
       if(path==='/inbox'&&req.method==='GET')return reply(200,load(1)(db,user))
       const match=path.match(/^\/rooms\/([1-9]\d*)\/(events|messages)(?:\/([1-9]\d*))?$/)
       if(!match)return fail(404,'Unknown route')

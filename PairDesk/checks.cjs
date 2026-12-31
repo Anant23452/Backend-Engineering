@@ -18,6 +18,26 @@ async function check(i,load,trace=false){
  try{
   const seed=path=>open(path,require('./database.cjs').loader())
   db=seed(file)
+  if (i >= 16 && i <= 24) {
+    const server = createServer(db,load)
+    server.listen(0,'127.0.0.1')
+    await once(server,'listening')
+    const url = 'http://127.0.0.1:'+server.address().port+'/practice/'+i
+    try {
+      for (const [label,input,expected] of require('./fixtures.json')[i]) {
+        const response = await fetch(url,{
+          method:'POST',
+          headers:{'X-Demo-User':'1','Content-Type':'application/json'},
+          body:JSON.stringify(input),signal:AbortSignal.timeout(4000)
+        })
+        const data = await response.json()
+        log(label, input, '→', data)
+        assert.equal(response.status,200,label)
+        assert.deepEqual(data.result,expected,label)
+      }
+    } finally { await server.stop() }
+  }
+
   if(i===1){
    const rooms=fn(db,1).map(x=>[x.room,x.total])
    log('Alice',rooms)

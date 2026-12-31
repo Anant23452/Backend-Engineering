@@ -466,3 +466,129 @@ Translate the durable result into a public representation. The DTO exposes selec
 Compare with [the implementation](src/15.cjs) and run `node lab.cjs demo 15`.
 
 </details>
+
+## 16 · Batch authors in request order
+
+[Run the browser assignment](https://anant23452.github.io/Backend-Engineering/#practice-m6-l4)
+
+A room contains messages by 7, 3 and 7. The data store returns rows in a different order and may omit a profile. Return an array of names in requested order. Use null for a missing profile.
+
+Index rows by ID, then iterate the requested IDs. Check a duplicate and an absent author.
+
+**Check in production** — Use a request-scoped loader after checking visibility. Capture the query count for one room and a full page.
+
+**Explain it** — Why can a fast batch return another person’s name?
+
+The same decision runs in the optional local HTTP fixture via POST /practice/16. The request body is the example JSON. Run `node lab.cjs check 16` on your own attempted file.
+
+## 17 · Pass the remaining deadline
+
+[Run the browser assignment](https://anant23452.github.io/Backend-Engineering/#practice-m6-l5)
+
+An inbox call forwards the original timeout even when most of it has elapsed. Return the remaining whole milliseconds after elapsed time and reply reserve, capped at the service limit. Return 0 to skip exhausted calls.
+
+Subtract elapsed and reserve before capping. Never pass a negative value to a client.
+
+**Check in production** — Use a monotonic clock for local elapsed time. Cancel downstream work on caller cancellation. Track how many calls started after their budget expired.
+
+**Explain it** — How can a server complete work after the caller sees a timeout?
+
+The same decision runs in the optional local HTTP fixture via POST /practice/17. The request body is the example JSON. Run `node lab.cjs check 17` on your own attempted file.
+
+## 18 · Recover an interrupted chat
+
+[Run the browser assignment](https://anant23452.github.io/Backend-Engineering/#practice-m6-l6)
+
+Bob already saw some message IDs. A reconnect brings a backfill overlapping a batch of live IDs. Return every distinct numeric ID in ascending order.
+
+Merge all three arrays. Deduplicate before sorting. JavaScript sorts numbers as strings unless you supply a comparator.
+
+**Check in production** — Read only an authorized room. In a real chat, merge records by immutable ID and sort by the room’s durable sequence. Bound the buffer.
+
+**Explain it** — Which message can disappear if history finishes before you subscribe?
+
+The same decision runs in the optional local HTTP fixture via POST /practice/18. The request body is the example JSON. Run `node lab.cjs check 18` on your own attempted file.
+
+## 19 · Keep old phones working
+
+[Run the browser assignment](https://anant23452.github.io/Backend-Engineering/#practice-m6-l7)
+
+Both clients read the same saved message. Return {id,text} for v1 and {id,content} for v2. Return {error:"unsupported"} for any other version. Preserve empty strings and never expose internal fields.
+
+Branch on the declared version. Build a fresh object for each representation and include only its public fields.
+
+**Check in production** — Put adapters after the shared authorized read. Run golden response tests for both clients during rollout.
+
+**Explain it** — Which metric tells you when you can remove v1?
+
+The same decision runs in the optional local HTTP fixture via POST /practice/19. The request body is the example JSON. Run `node lab.cjs check 19` on your own attempted file.
+
+## 20 · Route a room request
+
+[Run the browser assignment](https://anant23452.github.io/Backend-Engineering/#practice-m6-l8)
+
+Given a normalized path and method, accept only GET or POST on /rooms/{positive decimal ID}/messages. Return 404 for unknown paths, 405 for unsupported methods, 401 for missing identity, 429 for depleted quota and 200 for forwarding, in that order.
+
+Match the entire path, then check the method. Compare a logged-out user with an authenticated user who has zero credits.
+
+**Check in production** — Forward to a fixed upstream and replace untrusted identity headers with verified context. The room service must still check membership.
+
+**Explain it** — Why might a correctly authenticated request still receive a 403 from the service?
+
+The same decision runs in the optional local HTTP fixture via POST /practice/20. The request body is the example JSON. Run `node lab.cjs check 20` on your own attempted file.
+
+## 21 · Validate a message at the boundary
+
+[Run the browser assignment](https://anant23452.github.io/Backend-Engineering/#practice-m6-l9)
+
+The JSON body has already been parsed. Return 422 unless it is a non-array object with exactly one field named body containing a string. Trim surrounding whitespace, require 1–5 Unicode code points after trimming and return 200 for valid input. The tiny limit makes edge cases easy to test.
+
+Test missing, null and array values before access. Use the string iterator to count code points. Reject extra fields even when the body is valid.
+
+**Check in production** — Separate the raw byte limit from the product rule. Map validation failures to safe field codes and construct a new command with only permitted properties.
+
+**Explain it** — Why does a five-emoji string behave differently under length and a code-point count?
+
+The same decision runs in the optional local HTTP fixture via POST /practice/21. The request body is the example JSON. Run `node lab.cjs check 21` on your own attempted file.
+
+## 22 · Verify a page envelope
+
+[Run the browser assignment](https://anant23452.github.io/Backend-Engineering/#practice-m6-l10)
+
+A page requires items as an array of objects with a positive safe integer id and a string body. The next key must be present and either null or a positive safe integer. Allow additional fields. Return true or false.
+
+Check the root first. Validate every item. Treat missing next differently from an explicit null.
+
+**Check in production** — Generate fixtures from a pinned contract, validate actual responses and test cursor progression separately. The exercise covers a small schema subset.
+
+**Explain it** — What can pass a schema check yet break pagination?
+
+The same decision runs in the optional local HTTP fixture via POST /practice/22. The request body is the example JSON. Run `node lab.cjs check 22` on your own attempted file.
+
+## 23 · Apply one entitlement once
+
+[Run the browser assignment](https://anant23452.github.io/Backend-Engineering/#practice-m6-l11)
+
+Each event is already decoded. The fixture supplies verified, eventId, orderId and paid plus a list of prior event IDs and already credited orders. Return reject for unverified, duplicate for a seen event, skip for unpaid or already credited, otherwise credit.
+
+Check the trust decision before looking up an ID. Distinguish an event replay from a new event for the same purchase.
+
+**Check in production** — Use the provider’s verification library on original bytes. Claim the delivery and entitlement with durable unique keys, inside the correct transactions. Never grant a plan from a browser redirect.
+
+**Explain it** — Can two distinct event IDs refer to the same business effect?
+
+The same decision runs in the optional local HTTP fixture via POST /practice/23. The request body is the example JSON. Run `node lab.cjs check 23` on your own attempted file.
+
+## 24 · Catch a false green build
+
+[Run the browser assignment](https://anant23452.github.io/Backend-Engineering/#practice-m6-l12)
+
+The fixture summarizes one send and its retry. Return true only for 201 then 200, the same positive safe integer ID, exactly one stored row and exactly one event. A status-only check passes corrupted runs.
+
+Compare the IDs and both side-effect counts. Change one observation at a time to see what your test misses.
+
+**Check in production** — Drive the real HTTP handler with the same key twice, query an isolated store and inspect the event stream after a known checkpoint.
+
+**Explain it** — How can two successful responses hide a duplicate write?
+
+The same decision runs in the optional local HTTP fixture via POST /practice/24. The request body is the example JSON. Run `node lab.cjs check 24` on your own attempted file.

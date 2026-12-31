@@ -1,0 +1,558 @@
+{
+  "16": [
+    [
+      "Out of order",
+      {
+        "ids": [
+          7,
+          3,
+          7
+        ],
+        "rows": [
+          {
+            "id": 3,
+            "name": "Bob"
+          },
+          {
+            "id": 7,
+            "name": "Alice"
+          }
+        ]
+      },
+      [
+        "Alice",
+        "Bob",
+        "Alice"
+      ]
+    ],
+    [
+      "Hidden profile",
+      {
+        "ids": [
+          1,
+          9
+        ],
+        "rows": [
+          {
+            "id": 1,
+            "name": "Kai"
+          }
+        ]
+      },
+      [
+        "Kai",
+        null
+      ]
+    ],
+    [
+      "Empty page",
+      {
+        "ids": [],
+        "rows": []
+      },
+      []
+    ],
+    [
+      "Extra row",
+      {
+        "ids": [
+          2
+        ],
+        "rows": [
+          {
+            "id": 5,
+            "name": "Dee"
+          },
+          {
+            "id": 2,
+            "name": "Sam"
+          }
+        ]
+      },
+      [
+        "Sam"
+      ]
+    ]
+  ],
+  "17": [
+    [
+      "Slow gateway",
+      {
+        "budget": 300,
+        "elapsed": 180,
+        "reserve": 40,
+        "cap": 250
+      },
+      80
+    ],
+    [
+      "Exhausted",
+      {
+        "budget": 100,
+        "elapsed": 95,
+        "reserve": 10,
+        "cap": 80
+      },
+      0
+    ],
+    [
+      "Local cap",
+      {
+        "budget": 1000,
+        "elapsed": 20,
+        "reserve": 30,
+        "cap": 120
+      },
+      120
+    ],
+    [
+      "Exact boundary",
+      {
+        "budget": 100,
+        "elapsed": 80,
+        "reserve": 20,
+        "cap": 100
+      },
+      0
+    ]
+  ],
+  "18": [
+    [
+      "Reconnect",
+      {
+        "seen": [
+          40
+        ],
+        "history": [
+          41,
+          42
+        ],
+        "live": [
+          42,
+          43
+        ]
+      },
+      [
+        40,
+        41,
+        42,
+        43
+      ]
+    ],
+    [
+      "Numeric order",
+      {
+        "seen": [
+          9
+        ],
+        "history": [
+          11,
+          10
+        ],
+        "live": [
+          9
+        ]
+      },
+      [
+        9,
+        10,
+        11
+      ]
+    ],
+    [
+      "Quiet room",
+      {
+        "seen": [],
+        "history": [],
+        "live": []
+      },
+      []
+    ],
+    [
+      "Delayed echo",
+      {
+        "seen": [
+          44,
+          45
+        ],
+        "history": [],
+        "live": [
+          44,
+          44
+        ]
+      },
+      [
+        44,
+        45
+      ]
+    ]
+  ],
+  "19": [
+    [
+      "Legacy app",
+      {
+        "v": 1,
+        "row": {
+          "id": 41,
+          "body": "Hi",
+          "internal": "draft"
+        }
+      },
+      {
+        "id": 41,
+        "text": "Hi"
+      }
+    ],
+    [
+      "Current app",
+      {
+        "v": 2,
+        "row": {
+          "id": 41,
+          "body": "Hi"
+        }
+      },
+      {
+        "id": 41,
+        "content": "Hi"
+      }
+    ],
+    [
+      "Unknown",
+      {
+        "v": 3,
+        "row": {
+          "id": 41,
+          "body": "Hi"
+        }
+      },
+      {
+        "error": "unsupported"
+      }
+    ],
+    [
+      "Empty body",
+      {
+        "v": 1,
+        "row": {
+          "id": 42,
+          "body": ""
+        }
+      },
+      {
+        "id": 42,
+        "text": ""
+      }
+    ]
+  ],
+  "20": [
+    [
+      "No quota",
+      {
+        "method": "GET",
+        "path": "/rooms/7/messages",
+        "signedIn": true,
+        "credits": 0
+      },
+      429
+    ],
+    [
+      "Valid",
+      {
+        "method": "POST",
+        "path": "/rooms/12/messages",
+        "signedIn": true,
+        "credits": 1
+      },
+      200
+    ],
+    [
+      "No identity",
+      {
+        "method": "GET",
+        "path": "/rooms/7/messages",
+        "signedIn": false,
+        "credits": 5
+      },
+      401
+    ],
+    [
+      "Wrong route",
+      {
+        "method": "GET",
+        "path": "/rooms/7/messages/extra",
+        "signedIn": true,
+        "credits": 1
+      },
+      404
+    ],
+    [
+      "Wrong method",
+      {
+        "method": "PUT",
+        "path": "/rooms/7/messages",
+        "signedIn": true,
+        "credits": 5
+      },
+      405
+    ]
+  ],
+  "21": [
+    [
+      "Whitespace",
+      {
+        "body": "   "
+      },
+      422
+    ],
+    [
+      "Trim",
+      {
+        "body": "  Hi!  "
+      },
+      200
+    ],
+    [
+      "Extra identity",
+      {
+        "body": "Hi",
+        "sender": 9
+      },
+      422
+    ],
+    [
+      "Five emoji",
+      {
+        "body": "🌱🌱🌱🌱🌱"
+      },
+      200
+    ],
+    [
+      "Too long",
+      {
+        "body": "Planet"
+      },
+      422
+    ],
+    [
+      "Null",
+      null,
+      422
+    ],
+    [
+      "Unexpected type",
+      {
+        "body": 17
+      },
+      422
+    ]
+  ],
+  "22": [
+    [
+      "Missing cursor",
+      {
+        "items": []
+      },
+      false
+    ],
+    [
+      "Last page",
+      {
+        "items": [
+          {
+            "id": 41,
+            "body": "Apple"
+          }
+        ],
+        "next": null
+      },
+      true
+    ],
+    [
+      "String ID",
+      {
+        "items": [
+          {
+            "id": "41",
+            "body": "Hi"
+          }
+        ],
+        "next": 41
+      },
+      false
+    ],
+    [
+      "Additive field",
+      {
+        "items": [],
+        "next": 42,
+        "info": "more"
+      },
+      true
+    ],
+    [
+      "Null entry",
+      {
+        "items": [
+          null
+        ],
+        "next": 3
+      },
+      false
+    ]
+  ],
+  "23": [
+    [
+      "Lost acknowledgement",
+      {
+        "verified": true,
+        "eventId": "E1",
+        "orderId": "O1",
+        "paid": true,
+        "seen": [
+          "E1"
+        ],
+        "orders": [
+          "O1"
+        ]
+      },
+      "duplicate"
+    ],
+    [
+      "New event, same order",
+      {
+        "verified": true,
+        "eventId": "E2",
+        "orderId": "O1",
+        "paid": true,
+        "seen": [
+          "E1"
+        ],
+        "orders": [
+          "O1"
+        ]
+      },
+      "skip"
+    ],
+    [
+      "Rejected",
+      {
+        "verified": false,
+        "eventId": "E1",
+        "orderId": "O1",
+        "paid": true,
+        "seen": [
+          "E1"
+        ],
+        "orders": []
+      },
+      "reject"
+    ],
+    [
+      "First payment",
+      {
+        "verified": true,
+        "eventId": "E1",
+        "orderId": "O1",
+        "paid": true,
+        "seen": [],
+        "orders": []
+      },
+      "credit"
+    ],
+    [
+      "Pending",
+      {
+        "verified": true,
+        "eventId": "E3",
+        "orderId": "O2",
+        "paid": false,
+        "seen": [],
+        "orders": []
+      },
+      "skip"
+    ]
+  ],
+  "24": [
+    [
+      "Duplicate event",
+      {
+        "first": {
+          "status": 201,
+          "id": 44
+        },
+        "again": {
+          "status": 200,
+          "id": 44
+        },
+        "rows": 1,
+        "events": 2
+      },
+      false
+    ],
+    [
+      "Correct replay",
+      {
+        "first": {
+          "status": 201,
+          "id": 44
+        },
+        "again": {
+          "status": 200,
+          "id": 44
+        },
+        "rows": 1,
+        "events": 1
+      },
+      true
+    ],
+    [
+      "Changed identity",
+      {
+        "first": {
+          "status": 201,
+          "id": 44
+        },
+        "again": {
+          "status": 200,
+          "id": 45
+        },
+        "rows": 1,
+        "events": 1
+      },
+      false
+    ],
+    [
+      "Duplicate write",
+      {
+        "first": {
+          "status": 201,
+          "id": 44
+        },
+        "again": {
+          "status": 200,
+          "id": 44
+        },
+        "rows": 2,
+        "events": 1
+      },
+      false
+    ],
+    [
+      "Wrong status",
+      {
+        "first": {
+          "status": 201,
+          "id": 44
+        },
+        "again": {
+          "status": 201,
+          "id": 44
+        },
+        "rows": 1,
+        "events": 1
+      },
+      false
+    ]
+  ]
+}
