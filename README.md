@@ -2,7 +2,7 @@
 
 [Open the interactive course](https://anant23452.github.io/Backend-Engineering/)
 
-Open **index.html** in a browser. The complete course runs offline without dependencies.
+Open **index.html** in a browser. The complete course runs offline without a network connection.
 
 | Module | Lessons | First lesson |
 | --- | ---: | --- |
@@ -10,8 +10,28 @@ Open **index.html** in a browser. The complete course runs offline without depen
 | Scalability and infrastructure | 6 | [Statelessness](index.html#m2-l1) |
 | Concurrency and reliability | 11 | [Concurrency](index.html#m3-l1) |
 | Distributed systems and resilience | 14 | [Consistency](index.html#m4-l1) |
+| Database engineering | 12 | [SQL vs. NoSQL](index.html#m5-l1) |
 
-All 38 chapters include inline examples and practice. The three new Module 4 lessons follow one DevTinder chat message through storage, delivery, overload and recovery. Open any topic for its explanations, diagrams, simulations and lab. Choose Questions to test yourself. The overview includes the skills flowchart and the revision deck.
+## Database Engineering
+
+The 12 lessons pair a DevTinder case with an editable SQLite lab, a model, a numerical challenge, Node.js code and interview questions. The SQL editor uses sql.js 1.14.1 embedded in the HTML and runs in a local worker in modern browsers. Each run starts with new sample data. PostgreSQL, MongoDB and distributed storage examples are explained separately. Node examples for Module 5 use Node.js 24. See [the license](05-database/SQL-JS-LICENSE.txt).
+
+1. [SQL vs. NoSQL](https://anant23452.github.io/Backend-Engineering/#m5-l1) — Choose storage for a chat message, a profile and a connection using the queries they must support.
+2. [Schema design and data modeling](https://anant23452.github.io/Backend-Engineering/#m5-l2) — Design rooms, messages and retry keys so a reconnect cannot duplicate a send.
+3. [Normalization and denormalization](https://anant23452.github.io/Backend-Engineering/#m5-l3) — Fix conflicting profile names and maintain a fast, repairable inbox preview.
+4. [Relationships and referential integrity](https://anant23452.github.io/Backend-Engineering/#m5-l4) — Enforce membership, prevent orphan messages and test deletion policies.
+5. [B-trees, B+ trees and LSM trees](https://anant23452.github.io/Backend-Engineering/#m5-l5) — Trace one key through pages, sorted runs, tombstones and compaction.
+6. [Query execution plans and optimization](https://anant23452.github.io/Backend-Engineering/#m5-l6) — Read a plan, remove a sort and measure what the database actually visits.
+7. [Offset vs. cursor pagination](https://anant23452.github.io/Backend-Engineering/#m5-l7) — Page through a changing chat without losing messages that share a timestamp.
+8. [Write-ahead logging (WAL)](https://anant23452.github.io/Backend-Engineering/#m5-l8) — Crash a server between a durable commit and a page write, then replay the log.
+9. [Database replication internals](https://anant23452.github.io/Backend-Engineering/#m5-l9) — Follow a committed write to a standby and handle a stale read after Send.
+10. [Consistent hashing and partitioning](https://anant23452.github.io/Backend-Engineering/#m5-l10) — Route rooms to shards, move ownership and measure the effect of a hot room.
+11. [Database migrations and schema evolution](https://anant23452.github.io/Backend-Engineering/#m5-l11) — Roll out a new message field while old and new Node.js workers overlap.
+12. [Backups, recovery and disaster recovery](https://anant23452.github.io/Backend-Engineering/#m5-l12) — Restore a damaged chat database, prove what survived and measure downtime.
+
+## Earlier case studies
+
+All 50 chapters include inline examples and practice. Three Module 4 lessons follow one DevTinder chat message through storage, delivery, overload and recovery. Open any topic for its explanations, diagrams, simulations and lab. Choose Questions to test yourself. The overview includes the skills flowchart and the revision deck.
 
 - [Service communication](https://anant23452.github.io/Backend-Engineering/#m4-l3) follows a message and notification job through a simulated worker crash. Try [jobs.mjs](04-distributed/03-lesson/code/jobs.mjs).
 - [Rate limiting and throttling](https://anant23452.github.io/Backend-Engineering/#m4-l8) compares calendar windows, rolling logs and token buckets. Try the [two-client Redis lab](04-distributed/08-lesson/Notes.md).

@@ -11,7 +11,7 @@ try {
   const name = owner+'/Backend-Engineering'
   if(!fs.existsSync('.git')){
     run('git','init','-b','main')
-    const files=['index.html','README.md','PROGRESS.md','ROADMAP.md','.nojekyll','.gitignore','deploy.cjs','01-performance','02-scalability','03-concurrency','04-distributed']
+    const files=['index.html','README.md','PROGRESS.md','ROADMAP.md','.nojekyll','.gitignore','deploy.cjs','01-performance','02-scalability','03-concurrency','04-distributed','05-database']
     run('git','add','--',...files)
     run('git','-c','user.name=Course author','-c','user.email=course@users.noreply.github.com','commit','-m','Publish backend course')
   }

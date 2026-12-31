@@ -50,4 +50,25 @@
 13. Fault tolerance and high availability
 14. Load testing and capacity planning
 
-Modules 5–10 await the original titles and lesson lists.
+### Module 5 — Database Engineering
+
+1. [SQL vs. NoSQL](https://anant23452.github.io/Backend-Engineering/#m5-l1) — Choose storage for a chat message, a profile and a connection using the queries they must support.
+2. [Schema design and data modeling](https://anant23452.github.io/Backend-Engineering/#m5-l2) — Design rooms, messages and retry keys so a reconnect cannot duplicate a send.
+3. [Normalization and denormalization](https://anant23452.github.io/Backend-Engineering/#m5-l3) — Fix conflicting profile names and maintain a fast, repairable inbox preview.
+4. [Relationships and referential integrity](https://anant23452.github.io/Backend-Engineering/#m5-l4) — Enforce membership, prevent orphan messages and test deletion policies.
+5. [B-trees, B+ trees and LSM trees](https://anant23452.github.io/Backend-Engineering/#m5-l5) — Trace one key through pages, sorted runs, tombstones and compaction.
+6. [Query execution plans and optimization](https://anant23452.github.io/Backend-Engineering/#m5-l6) — Read a plan, remove a sort and measure what the database actually visits.
+7. [Offset vs. cursor pagination](https://anant23452.github.io/Backend-Engineering/#m5-l7) — Page through a changing chat without losing messages that share a timestamp.
+8. [Write-ahead logging (WAL)](https://anant23452.github.io/Backend-Engineering/#m5-l8) — Crash a server between a durable commit and a page write, then replay the log.
+9. [Database replication internals](https://anant23452.github.io/Backend-Engineering/#m5-l9) — Follow a committed write to a standby and handle a stale read after Send.
+10. [Consistent hashing and partitioning](https://anant23452.github.io/Backend-Engineering/#m5-l10) — Route rooms to shards, move ownership and measure the effect of a hot room.
+11. [Database migrations and schema evolution](https://anant23452.github.io/Backend-Engineering/#m5-l11) — Roll out a new message field while old and new Node.js workers overlap.
+12. [Backups, recovery and disaster recovery](https://anant23452.github.io/Backend-Engineering/#m5-l12) — Restore a damaged chat database, prove what survived and measure downtime.
+
+### Planned modules
+
+- 6. API Design & Communication (12)
+- 7. Backend Security (12)
+- 8. Microservices & Architecture (12)
+- 9. DevOps & Production Engineering (15)
+- 10. Practical Backend System Design (12)
