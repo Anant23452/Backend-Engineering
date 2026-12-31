@@ -1,0 +1,80 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PairDesk · Room 7</title>
+<style>
+*{box-sizing:border-box}body{color:#f6f6f5;background:#090909;font:16px/1.55 "Segoe UI",Arial,sans-serif;max-width:950px;margin:auto;padding:4vh 4%}
+small,h2{font-weight:650;color:#53edbe}small{letter-spacing:.09em}h1{font-size:36px;letter-spacing:-.04em;margin:.4em 0}h2{font-size:18px}
+header,.actions,form{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{justify-content:space-between}
+p,aside{color:#bec0c5}button,input,select{font:inherit;border:1px solid #444;border-radius:8px;color:inherit;background:#161616;padding:10px 14px;min-width:0}
+button{cursor:pointer}button:hover{border-color:#53edbe}button:disabled{opacity:.5}button[type=submit]{background:#53edbe;color:#090909;font-weight:700}input{flex:1}
+main{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:26px;border-top:1px solid #383838;margin-top:28px;padding-top:12px}
+ol{list-style:none;padding:0;max-height:42vh;overflow:auto}li,pre{overflow-wrap:anywhere;background:#161616;border-radius:10px;padding:12px 16px;margin:9px 0}
+li b{display:block;color:#83caff;font-size:13px}.own b{color:#53edbe}pre{font:14px/1.6 Consolas,monospace;color:#ffda74;white-space:pre-wrap;max-height:390px;overflow:auto}
+#connection{color:#7dcaff;font-size:14px}aside{font-size:14px}#result{font-weight:bold;color:#ffda74;min-height:24px;margin-top:8px}
+@media(max-width:740px){main{grid-template-columns:1fr}body{padding:20px}h1{font-size:30px}}
+</style>
+<header><small>PAIRDESK　 /　 LOCAL LAB</small><span id="connection" role="status"></span></header>
+<h1>Room 7 · Interview prep</h1>
+<p>Open this page twice. Choose Alice in one tab and Bob in the other. Send a message, retry it, then change the text and reuse the key. Watch the HTTP status and the event stream.</p>
+<div class="actions"><label>Demo user <select id="who"><option value="1">Alice</option><option value="2">Bob</option><option value="3">Carol · inactive</option></select></label><button id="refresh">Refresh history</button></div>
+<main><section><h2>Latest 20 messages</h2><ol aria-live="polite" id="history"></ol>
+<form id="send"><input id="text" required maxlength="500" placeholder="Write a message" aria-label="Message"><button type="submit">Send</button></form>
+<div id="result" role="status"></div><div class="actions"><button id="retry" disabled>Retry last send</button><button id="reuse" disabled>Reuse key with draft</button></div></section>
+<section><h2>Request log</h2><pre id="log">Waiting for history…</pre><aside>These identities are fictional. This loopback demo has no login. History comes from a local SQLite file. A stream event triggers a fresh read.</aside></section></main>
+<script>
+const get=id=>document.getElementById(id)
+const endpoint='/rooms/7/messages', names=['','Alice','Bob','Carol']
+let stream,previous,epoch=0,seq=0
+function report(line){get('log').textContent=(line+'\n'+get('log').textContent).slice(0,2500)}
+async function call(method,extra={}){
+ const user=get('who').value
+ const now=performance.now()
+ const res=await fetch(endpoint,{method,...extra,headers:{'X-Demo-User':user,...extra.headers}})
+ const data=await res.json()
+ if(user===get('who').value)report(method+' '+endpoint+' → '+res.status+' · '+Math.round(performance.now()-now)+' ms'+(data.id?' · M'+data.id:'')+(data.error?' · '+data.error:''))
+ return {status:res.status,data}
+}
+async function read(){
+ const ticket=++seq
+ try{
+  const {data}=await call('GET')
+  if(ticket!==seq)return
+  const list=get('history');list.replaceChildren()
+  if(data.error){get('result').textContent=data.error;return}
+  for(const m of [...data.items].reverse()){
+    const li=document.createElement('li'),author=document.createElement('b')
+    author.textContent=names[m.sender]+' · '+m.id
+    li.className=String(m.sender)===get('who').value?'own':''
+    li.append(author,document.createTextNode(m.body));list.append(li)
+  }
+  list.scrollTop=list.scrollHeight
+ }catch{if(ticket===seq)report('Read failed. Check the server log.')}
+}
+async function write(body,key){
+ const current=epoch
+ if(!body.trim()){get('result').textContent='Enter a draft first.';return}
+ try{
+  const {status,data}=await call('POST',{headers:{'Content-Type':'application/json','Idempotency-Key':key},body:JSON.stringify({body})})
+  if(current!==epoch)return
+  get('result').textContent=status+' · '+(data.error||'Message '+data.id)
+  if(data.id){previous={body,key};get('retry').disabled=get('reuse').disabled=false;get('text').value='';await read()}
+ }catch{report('Write outcome unknown. Inspect the local log.')}
+}
+function switchUser(){
+ epoch++;previous=null;stream?.close();get('history').replaceChildren()
+ get('retry').disabled=get('reuse').disabled=true;get('text').value='';get('result').textContent='';get('log').textContent=''
+ const user=get('who').value
+ get('connection').textContent=user==='3'?'Inactive membership':'Connecting…'
+ if(user!=='3'){
+  const s=stream=new EventSource('/rooms/7/events?as='+user)
+  s.onopen=()=>{if(s===stream){get('connection').textContent='● Stream connected';read()}}
+  s.onmessage=e=>{if(s===stream){report('SSE · message '+e.lastEventId);read()}}
+  s.onerror=()=>{if(s===stream)get('connection').textContent='Stream disconnected'}
+ }else{stream=null;read()}
+}
+get('who').onchange=switchUser
+get('refresh').onclick=read
+get('send').onsubmit=e=>{e.preventDefault();write(get('text').value,crypto.randomUUID())}
+get('retry').onclick=()=>write(previous.body,previous.key)
+get('reuse').onclick=()=>write(get('text').value,previous.key)
+switchUser()
+</script></html>

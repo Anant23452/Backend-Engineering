@@ -1,0 +1,7 @@
+{
+  "name":"pairdesk-lab",
+  "private":true,
+  "version":"1.0.0",
+  "engines":{"node":">=24"},
+  "scripts":{"test":"node lab.cjs test","start":"node lab.cjs serve","report":"node lab.cjs report"}
+}

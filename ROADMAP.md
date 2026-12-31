@@ -65,9 +65,22 @@
 11. [Database migrations and schema evolution](https://anant23452.github.io/Backend-Engineering/#m5-l11) — Roll out a new message field while old and new Node.js workers overlap.
 12. [Backups, recovery and disaster recovery](https://anant23452.github.io/Backend-Engineering/#m5-l12) — Restore a damaged chat database, prove what survived and measure downtime.
 
-### Planned modules
+### Module 6 — API Design & Communication
 
-- 6. API Design & Communication (12)
+1. [HTTP and HTTPS internals](https://anant23452.github.io/Backend-Engineering/#m6-l1) — Follow a multilingual response through a proxy and debug the length of its encoded body.
+2. [TCP, UDP and QUIC](https://anant23452.github.io/Backend-Engineering/#m6-l2) — Read split UTF-8 frames correctly and distinguish transport delivery from a database acknowledgement.
+3. [REST API design principles](https://anant23452.github.io/Backend-Engineering/#m6-l3) — Design a retry-safe create, follow Location and distinguish a duplicate from a conflict.
+4. GraphQL (planned)
+5. gRPC and Protocol Buffers (planned)
+6. WebSockets, SSE and long polling (planned)
+7. API versioning (planned)
+8. API gateway (planned)
+9. Request validation and error handling (planned)
+10. API contracts and documentation (planned)
+11. Webhooks and reliable delivery (planned)
+12. API testing and contract testing (planned)
+
+### Planned modules
 - 7. Backend Security (12)
 - 8. Microservices & Architecture (12)
 - 9. DevOps & Production Engineering (15)

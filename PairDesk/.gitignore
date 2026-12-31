@@ -1,0 +1,6 @@
+work/
+.env*
+*.db*
+*.cpuprofile
+node_modules/
+*.log
