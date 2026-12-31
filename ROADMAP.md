@@ -95,7 +95,21 @@
 11. [Secrets management and IAM](https://anant23452.github.io/Backend-Engineering/#m7-l11) — Give the notification worker one job, limit its permissions and rotate a dependency without losing events.
 12. [OWASP vulnerabilities and secure API design](https://anant23452.github.io/Backend-Engineering/#m7-l12) — Review a private chat export from request to delivery and decide whether it is ready to release.
 
+### Module 8 — Microservices & Architecture
+
+1. [Monolithic architecture](https://anant23452.github.io/Backend-Engineering/#m8-l1) — Follow a chat send through one Node.js application and fix an acknowledgement that arrives before commit.
+2. [Modular monolith](https://anant23452.github.io/Backend-Engineering/#m8-l2) — Separate Connections, Chat and Notifications behind small interfaces while shipping one application.
+3. [Microservices architecture](https://anant23452.github.io/Backend-Engineering/#m8-l3) — Extract notification delivery, keep one writer for chat and recover when a worker receives an event twice.
+4. [Service discovery](https://anant23452.github.io/Backend-Engineering/#m8-l4) — Replace fixed worker addresses with a stable service name and route around starting or draining replicas.
+5. [Inter-service communication](https://anant23452.github.io/Backend-Engineering/#m8-l5) — Decide which calls must finish before a chat response and which work can safely continue later.
+6. [Clean Architecture](https://anant23452.github.io/Backend-Engineering/#m8-l6) — Move SendMessage out of Express so HTTP, Socket.IO and tests use the same policy.
+7. [Layered and hexagonal architecture](https://anant23452.github.io/Backend-Engineering/#m8-l7) — Replace a storage adapter without changing the inbox contract or giving a socket its own business rules.
+8. [Domain-Driven Design (DDD)](https://anant23452.github.io/Backend-Engineering/#m8-l8) — Model the invitation lifecycle and separate what a connection means to matching, chat and notifications.
+9. [CQRS pattern](https://anant23452.github.io/Backend-Engineering/#m8-l9) — Separate message writes from inbox reads, measure projection lag and repair an out-of-order update.
+10. [Event sourcing](https://anant23452.github.io/Backend-Engineering/#m8-l10) — Rebuild an invitation from recorded facts, reject an invalid stream and keep side effects out of replay.
+11. [Service mesh](https://anant23452.github.io/Backend-Engineering/#m8-l11) — Canary a preferences service, compare per-version errors and remove duplicate retry layers.
+12. [Microservices observability and failure handling](https://anant23452.github.io/Backend-Engineering/#m8-l12) — Diagnose a fast chat API with delayed delivery, recover the worker and prove that Bob received each message once.
+
 ### Planned modules
-- 8. Microservices & Architecture (12)
 - 9. DevOps & Production Engineering (15)
 - 10. Practical Backend System Design (12)

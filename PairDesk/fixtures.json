@@ -1242,5 +1242,852 @@
       },
       202
     ]
+  ],
+  "37": [
+    [
+      "Early socket event",
+      {
+        "allowed": true,
+        "committed": false,
+        "pushed": true
+      },
+      "pending"
+    ],
+    [
+      "Offline recipient",
+      {
+        "allowed": true,
+        "committed": true,
+        "pushed": false
+      },
+      "saved"
+    ],
+    [
+      "Removed member",
+      {
+        "allowed": false,
+        "committed": false,
+        "pushed": false
+      },
+      "forbidden"
+    ],
+    [
+      "Normal send",
+      {
+        "allowed": true,
+        "committed": true,
+        "pushed": true
+      },
+      "saved"
+    ],
+    [
+      "Still writing",
+      {
+        "allowed": true,
+        "committed": false,
+        "pushed": false
+      },
+      "pending"
+    ]
+  ],
+  "38": [
+    [
+      "Reverse dependency",
+      {
+        "from": "connections",
+        "to": "chat",
+        "surface": "public"
+      },
+      false
+    ],
+    [
+      "Approved query",
+      {
+        "from": "chat",
+        "to": "connections",
+        "surface": "public"
+      },
+      true
+    ],
+    [
+      "Private table",
+      {
+        "from": "chat",
+        "to": "connections",
+        "surface": "internal"
+      },
+      false
+    ],
+    [
+      "Same module",
+      {
+        "from": "chat",
+        "to": "chat",
+        "surface": "internal"
+      },
+      true
+    ],
+    [
+      "Delivery contract",
+      {
+        "from": "notifications",
+        "to": "chat",
+        "surface": "public"
+      },
+      true
+    ],
+    [
+      "Shortcut",
+      {
+        "from": "notifications",
+        "to": "connections",
+        "surface": "public"
+      },
+      false
+    ]
+  ],
+  "39": [
+    [
+      "Twice in one batch",
+      {
+        "seen": [],
+        "incoming": [
+          "E41",
+          "E41"
+        ]
+      },
+      [
+        "E41"
+      ]
+    ],
+    [
+      "Prior receipt",
+      {
+        "seen": [
+          "E39"
+        ],
+        "incoming": [
+          "E39",
+          "E40"
+        ]
+      },
+      [
+        "E40"
+      ]
+    ],
+    [
+      "Order matters",
+      {
+        "seen": [
+          "E3"
+        ],
+        "incoming": [
+          "E8",
+          "E3",
+          "E2",
+          "E8",
+          "E4"
+        ]
+      },
+      [
+        "E8",
+        "E2",
+        "E4"
+      ]
+    ],
+    [
+      "Empty poll",
+      {
+        "seen": [
+          "E7"
+        ],
+        "incoming": []
+      },
+      []
+    ],
+    [
+      "All repeated",
+      {
+        "seen": [
+          "E9"
+        ],
+        "incoming": [
+          "E9",
+          "E9"
+        ]
+      },
+      []
+    ]
+  ],
+  "40": [
+    [
+      "A is draining",
+      {
+        "turn": 0,
+        "nodes": [
+          {
+            "id": "A",
+            "ready": true,
+            "draining": true
+          },
+          {
+            "id": "B",
+            "ready": true,
+            "draining": false
+          }
+        ]
+      },
+      "B"
+    ],
+    [
+      "Replica starting",
+      {
+        "turn": 0,
+        "nodes": [
+          {
+            "id": "C",
+            "ready": false,
+            "draining": false
+          }
+        ]
+      },
+      null
+    ],
+    [
+      "Wrap on eligible nodes",
+      {
+        "turn": 3,
+        "nodes": [
+          {
+            "id": "A",
+            "ready": true,
+            "draining": false
+          },
+          {
+            "id": "B",
+            "ready": false,
+            "draining": false
+          },
+          {
+            "id": "C",
+            "ready": true,
+            "draining": false
+          }
+        ]
+      },
+      "C"
+    ],
+    [
+      "Missing signal",
+      {
+        "turn": 2,
+        "nodes": [
+          {
+            "id": "D",
+            "ready": true
+          }
+        ]
+      },
+      null
+    ],
+    [
+      "Empty registry",
+      {
+        "turn": 0,
+        "nodes": []
+      },
+      null
+    ],
+    [
+      "First healthy",
+      {
+        "turn": 0,
+        "nodes": [
+          {
+            "id": "P",
+            "ready": true,
+            "draining": false
+          }
+        ]
+      },
+      "P"
+    ]
+  ],
+  "41": [
+    [
+      "Overlapping reads",
+      {
+        "fixed": 60,
+        "history": 100,
+        "avatar": 90,
+        "budget": 180
+      },
+      "full"
+    ],
+    [
+      "Slow avatar",
+      {
+        "fixed": 60,
+        "history": 90,
+        "avatar": 180,
+        "budget": 180
+      },
+      "basic"
+    ],
+    [
+      "Required read late",
+      {
+        "fixed": 60,
+        "history": 121,
+        "avatar": 5,
+        "budget": 180
+      },
+      "unavailable"
+    ],
+    [
+      "Exact deadline",
+      {
+        "fixed": 60,
+        "history": 120,
+        "avatar": 120,
+        "budget": 180
+      },
+      "full"
+    ],
+    [
+      "No time left",
+      {
+        "fixed": 200,
+        "history": 1,
+        "avatar": 0,
+        "budget": 170
+      },
+      "unavailable"
+    ]
+  ],
+  "42": [
+    [
+      "Removed sender",
+      {
+        "member": false,
+        "body": "Hello",
+        "duplicate": true
+      },
+      "forbidden"
+    ],
+    [
+      "Only spaces",
+      {
+        "member": true,
+        "body": "   ",
+        "duplicate": false
+      },
+      "invalid"
+    ],
+    [
+      "Saved earlier",
+      {
+        "member": true,
+        "body": "Hello",
+        "duplicate": true
+      },
+      "existing"
+    ],
+    [
+      "New message",
+      {
+        "member": true,
+        "body": " Hi ",
+        "duplicate": false
+      },
+      "create"
+    ],
+    [
+      "Wrong type",
+      {
+        "member": true,
+        "body": 11,
+        "duplicate": false
+      },
+      "invalid"
+    ],
+    [
+      "Over limit",
+      {
+        "member": true,
+        "body": "123456789012345678901234567890123456789012345678901234567890123456789012345678901",
+        "duplicate": false
+      },
+      "invalid"
+    ]
+  ],
+  "43": [
+    [
+      "Document shape",
+      {
+        "source": "doc",
+        "rows": [
+          {
+            "seq": 2,
+            "text": "Ready",
+            "internal": 9
+          }
+        ]
+      },
+      [
+        {
+          "id": 2,
+          "body": "Ready"
+        }
+      ]
+    ],
+    [
+      "Numeric ordering",
+      {
+        "source": "sql",
+        "rows": [
+          {
+            "id": 10,
+            "body": "B"
+          },
+          {
+            "id": 2,
+            "body": "A"
+          }
+        ]
+      },
+      [
+        {
+          "id": 2,
+          "body": "A"
+        },
+        {
+          "id": 10,
+          "body": "B"
+        }
+      ]
+    ],
+    [
+      "No internal fields",
+      {
+        "source": "sql",
+        "rows": [
+          {
+            "id": 7,
+            "body": "Hi",
+            "tenant": 3
+          }
+        ]
+      },
+      [
+        {
+          "id": 7,
+          "body": "Hi"
+        }
+      ]
+    ],
+    [
+      "Empty room",
+      {
+        "source": "doc",
+        "rows": []
+      },
+      []
+    ],
+    [
+      "Unsupported source",
+      {
+        "source": "cache",
+        "rows": []
+      },
+      null
+    ]
+  ],
+  "44": [
+    [
+      "Sender responds",
+      {
+        "actor": 1,
+        "recipient": 2,
+        "state": "pending",
+        "expected": 3,
+        "version": 3,
+        "action": "accept"
+      },
+      "forbidden"
+    ],
+    [
+      "Recipient accepts",
+      {
+        "actor": 2,
+        "recipient": 2,
+        "state": "pending",
+        "expected": 3,
+        "version": 3,
+        "action": "accept"
+      },
+      "accepted"
+    ],
+    [
+      "Older tab",
+      {
+        "actor": 2,
+        "recipient": 2,
+        "state": "pending",
+        "expected": 2,
+        "version": 3,
+        "action": "decline"
+      },
+      "conflict"
+    ],
+    [
+      "Already decided",
+      {
+        "actor": 2,
+        "recipient": 2,
+        "state": "accepted",
+        "expected": 3,
+        "version": 4,
+        "action": "decline"
+      },
+      "closed"
+    ],
+    [
+      "Recipient declines",
+      {
+        "actor": 2,
+        "recipient": 2,
+        "state": "pending",
+        "expected": 5,
+        "version": 5,
+        "action": "decline"
+      },
+      "declined"
+    ],
+    [
+      "Unsupported action",
+      {
+        "actor": 2,
+        "recipient": 2,
+        "state": "pending",
+        "expected": 3,
+        "version": 3,
+        "action": "mute"
+      },
+      "invalid"
+    ]
+  ],
+  "45": [
+    [
+      "Delayed event",
+      {
+        "applied": 42,
+        "preview": "New",
+        "seq": 41,
+        "text": "Old"
+      },
+      {
+        "applied": 42,
+        "preview": "New",
+        "result": "duplicate"
+      }
+    ],
+    [
+      "Missing 42",
+      {
+        "applied": 41,
+        "preview": "A",
+        "seq": 43,
+        "text": "C"
+      },
+      {
+        "applied": 41,
+        "preview": "A",
+        "result": "gap"
+      }
+    ],
+    [
+      "Next event",
+      {
+        "applied": 41,
+        "preview": "A",
+        "seq": 42,
+        "text": "B"
+      },
+      {
+        "applied": 42,
+        "preview": "B",
+        "result": "updated"
+      }
+    ],
+    [
+      "Repeated event",
+      {
+        "applied": 42,
+        "preview": "B",
+        "seq": 42,
+        "text": "B"
+      },
+      {
+        "applied": 42,
+        "preview": "B",
+        "result": "duplicate"
+      }
+    ],
+    [
+      "First message",
+      {
+        "applied": 0,
+        "preview": "",
+        "seq": 1,
+        "text": "Hi"
+      },
+      {
+        "applied": 1,
+        "preview": "Hi",
+        "result": "updated"
+      }
+    ]
+  ],
+  "46": [
+    [
+      "Two decisions",
+      {
+        "events": [
+          {
+            "v": 1,
+            "type": "opened"
+          },
+          {
+            "v": 2,
+            "type": "accepted"
+          },
+          {
+            "v": 3,
+            "type": "declined"
+          }
+        ]
+      },
+      "invalid"
+    ],
+    [
+      "New invitation",
+      {
+        "events": [
+          {
+            "v": 1,
+            "type": "opened"
+          }
+        ]
+      },
+      "pending"
+    ],
+    [
+      "Acceptance",
+      {
+        "events": [
+          {
+            "v": 1,
+            "type": "opened"
+          },
+          {
+            "v": 2,
+            "type": "accepted"
+          }
+        ]
+      },
+      "accepted"
+    ],
+    [
+      "Gap",
+      {
+        "events": [
+          {
+            "v": 1,
+            "type": "opened"
+          },
+          {
+            "v": 3,
+            "type": "declined"
+          }
+        ]
+      },
+      "invalid"
+    ],
+    [
+      "Duplicate version",
+      {
+        "events": [
+          {
+            "v": 1,
+            "type": "opened"
+          },
+          {
+            "v": 1,
+            "type": "opened"
+          }
+        ]
+      },
+      "invalid"
+    ],
+    [
+      "Unknown event",
+      {
+        "events": [
+          {
+            "v": 1,
+            "type": "other"
+          }
+        ]
+      },
+      "invalid"
+    ],
+    [
+      "No history",
+      {
+        "events": []
+      },
+      "none"
+    ],
+    [
+      "Decline",
+      {
+        "events": [
+          {
+            "v": 1,
+            "type": "opened"
+          },
+          {
+            "v": 2,
+            "type": "declined"
+          }
+        ]
+      },
+      "declined"
+    ]
+  ],
+  "47": [
+    [
+      "Boundary bucket",
+      {
+        "bucket": 10,
+        "percent": 10,
+        "v2Ready": true,
+        "v1Ready": true
+      },
+      "v1"
+    ],
+    [
+      "Inside canary",
+      {
+        "bucket": 9,
+        "percent": 10,
+        "v2Ready": true,
+        "v1Ready": true
+      },
+      "v2"
+    ],
+    [
+      "Canary unhealthy",
+      {
+        "bucket": 1,
+        "percent": 10,
+        "v2Ready": false,
+        "v1Ready": true
+      },
+      "v1"
+    ],
+    [
+      "Stable unhealthy",
+      {
+        "bucket": 50,
+        "percent": 10,
+        "v2Ready": true,
+        "v1Ready": false
+      },
+      "unavailable"
+    ],
+    [
+      "Rollback",
+      {
+        "bucket": 0,
+        "percent": 0,
+        "v2Ready": true,
+        "v1Ready": true
+      },
+      "v1"
+    ],
+    [
+      "Full rollout",
+      {
+        "bucket": 99,
+        "percent": 100,
+        "v2Ready": true,
+        "v1Ready": true
+      },
+      "v2"
+    ]
+  ],
+  "48": [
+    [
+      "Fast API, stopped worker",
+      {
+        "saved": true,
+        "pending": 2,
+        "workerUp": false,
+        "oldestSec": 35
+      },
+      "worker"
+    ],
+    [
+      "Failed write",
+      {
+        "saved": false,
+        "pending": 1,
+        "workerUp": false,
+        "oldestSec": 38
+      },
+      "storage"
+    ],
+    [
+      "Caught up",
+      {
+        "saved": true,
+        "pending": 0,
+        "workerUp": true,
+        "oldestSec": 0
+      },
+      "caught-up"
+    ],
+    [
+      "Slow processing",
+      {
+        "saved": true,
+        "pending": 3,
+        "workerUp": true,
+        "oldestSec": 30
+      },
+      "lag"
+    ],
+    [
+      "Just queued",
+      {
+        "saved": true,
+        "pending": 1,
+        "workerUp": true,
+        "oldestSec": 29
+      },
+      "in-flight"
+    ],
+    [
+      "Idle worker down",
+      {
+        "saved": true,
+        "pending": 0,
+        "workerUp": false,
+        "oldestSec": 0
+      },
+      "caught-up"
+    ]
   ]
 }

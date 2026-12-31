@@ -13,10 +13,11 @@ Open **index.html** in a browser. The complete course runs offline without a net
 | Database engineering | 12 | [SQL vs. NoSQL](index.html#m5-l1) |
 | API design and communication | 12 | [HTTP and HTTPS](index.html#m6-l1) |
 | Backend security | 12 | [Authentication vs. authorization](index.html#m7-l1) |
+| Microservices & Architecture | 12 | [Monolithic architecture](index.html#m8-l1) |
 
 ## Practice in the browser
 
-[Start PairDesk](https://anant23452.github.io/Backend-Engineering/#practice-m7-l1). Choose Practice to the left of Lesson in any of the 74 chapters. Change the dummy input, fix the JavaScript and run the built-in cases. Your progress stays in this browser. No downloads, accounts or setup are required.
+[Start PairDesk](https://anant23452.github.io/Backend-Engineering/#practice-m8-l1). Choose Practice to the left of Lesson in any of the 86 chapters. Change the dummy input, fix the JavaScript and run the built-in cases. Your progress stays in this browser. No downloads, accounts or setup are required.
 
 ## Optional Node.js implementation
 
@@ -28,7 +29,24 @@ node lab.cjs test
 node lab.cjs serve
 ```
 
-The workshop includes [36 checked exercises](PairDesk/TICKETS.md) and [38 earlier assignments](FIELDWORK.md). Use the revision export to back up your notes, drafts and imported local check results. Keep backups private.
+The workshop includes [48 checked exercises](PairDesk/TICKETS.md) and [38 earlier assignments](FIELDWORK.md). Use the revision export to back up your notes, drafts and imported local check results. Keep backups private.
+
+## Microservices & Architecture
+
+Follow one DevTinder chat from a single Node.js deployment to a distributed system. Each chapter has three interactive diagrams, two simulations, a numerical lab, runnable PairDesk code and an interview review. In the [incident simulator](https://anant23452.github.io/Backend-Engineering/#practice-m8-l12) you can interrupt a worker, recover a queue and explain what Alice and Bob see. [Instructor references](08-architecture/REFERENCES.md)
+
+1. [Monolithic architecture](https://anant23452.github.io/Backend-Engineering/#m8-l1) — Follow a chat send through one Node.js application and fix an acknowledgement that arrives before commit.
+2. [Modular monolith](https://anant23452.github.io/Backend-Engineering/#m8-l2) — Separate Connections, Chat and Notifications behind small interfaces while shipping one application.
+3. [Microservices architecture](https://anant23452.github.io/Backend-Engineering/#m8-l3) — Extract notification delivery, keep one writer for chat and recover when a worker receives an event twice.
+4. [Service discovery](https://anant23452.github.io/Backend-Engineering/#m8-l4) — Replace fixed worker addresses with a stable service name and route around starting or draining replicas.
+5. [Inter-service communication](https://anant23452.github.io/Backend-Engineering/#m8-l5) — Decide which calls must finish before a chat response and which work can safely continue later.
+6. [Clean Architecture](https://anant23452.github.io/Backend-Engineering/#m8-l6) — Move SendMessage out of Express so HTTP, Socket.IO and tests use the same policy.
+7. [Layered and hexagonal architecture](https://anant23452.github.io/Backend-Engineering/#m8-l7) — Replace a storage adapter without changing the inbox contract or giving a socket its own business rules.
+8. [Domain-Driven Design (DDD)](https://anant23452.github.io/Backend-Engineering/#m8-l8) — Model the invitation lifecycle and separate what a connection means to matching, chat and notifications.
+9. [CQRS pattern](https://anant23452.github.io/Backend-Engineering/#m8-l9) — Separate message writes from inbox reads, measure projection lag and repair an out-of-order update.
+10. [Event sourcing](https://anant23452.github.io/Backend-Engineering/#m8-l10) — Rebuild an invitation from recorded facts, reject an invalid stream and keep side effects out of replay.
+11. [Service mesh](https://anant23452.github.io/Backend-Engineering/#m8-l11) — Canary a preferences service, compare per-version errors and remove duplicate retry layers.
+12. [Microservices observability and failure handling](https://anant23452.github.io/Backend-Engineering/#m8-l12) — Diagnose a fast chat API with delayed delivery, recover the worker and prove that Bob received each message once.
 
 ## Backend Security
 
@@ -82,7 +100,7 @@ The 12 lessons pair a DevTinder case with an editable SQLite lab, a model, a num
 
 ## Earlier case studies
 
-All 74 available chapters include inline examples and practice. Three Module 4 lessons follow one DevTinder chat message through storage, delivery, overload and recovery. Open any topic for its explanations, diagrams, simulations and lab. Choose Questions to test yourself. The overview includes the skills flowchart and the revision deck.
+All 86 available chapters include inline examples and practice. Three Module 4 lessons follow one DevTinder chat message through storage, delivery, overload and recovery. Open any topic for its explanations, diagrams, simulations and lab. Choose Questions to test yourself. The overview includes the skills flowchart and the revision deck.
 
 - [Service communication](https://anant23452.github.io/Backend-Engineering/#m4-l3) follows a message and notification job through a simulated worker crash. Try [jobs.mjs](04-distributed/03-lesson/code/jobs.mjs).
 - [Rate limiting and throttling](https://anant23452.github.io/Backend-Engineering/#m4-l8) compares calendar windows, rolling logs and token buckets. Try the [two-client Redis lab](04-distributed/08-lesson/Notes.md).

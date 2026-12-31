@@ -760,3 +760,171 @@ Decide in order. A signed-in member can read a conversation without having permi
 **Explain it** — How would you prove that a rejected export created no job?
 
 The same decision runs in the optional local HTTP fixture via POST /practice/36. The request body is the example JSON. Run `node lab.cjs check 36` on your own attempted file.
+
+## 37 · Acknowledge a committed chat
+
+[Run the browser assignment](https://anant23452.github.io/Backend-Engineering/#practice-m8-l1)
+
+The repository reports allowed, committed, and pushed as booleans. Return forbidden unless allowed is true. For an authorized send return pending unless committed is true. After commit return saved even when live push fails. The send already has a retry key.
+
+Compare the case where a socket emitted early with the case where history is durable but Bob is offline.
+
+**Check in production** — Commit the message and an outbox entry together. Acknowledge the committed ID to Alice. Live delivery and reconciliation have their own evidence.
+
+**Explain it** — What would you tell Alice if the connection closed after commit but before the acknowledgement?
+
+The same decision runs in the optional local HTTP fixture via POST /practice/37. The request body is the example JSON. Run `node lab.cjs check 37` on your own attempted file.
+
+## 38 · Check a module dependency
+
+[Run the browser assignment](https://anant23452.github.io/Backend-Engineering/#practice-m8-l2)
+
+Given from, to and surface, return a boolean. Internal calls inside the same module are allowed. Across modules only chat to connections and notifications to chat are allowed, and only through public. All module names in the examples are known.
+
+Separate the same-module decision from the allowed direction and public surface checks.
+
+**Check in production** — Enforce module entry points with static import checks. Add contract tests for behavior and protect data ownership at the repository boundary.
+
+**Explain it** — Can two modules share a database safely while keeping separate owners?
+
+The same decision runs in the optional local HTTP fixture via POST /practice/38. The request body is the example JSON. Run `node lab.cjs check 38` on your own attempted file.
+
+## 39 · Deduplicate notification jobs
+
+[Run the browser assignment](https://anant23452.github.io/Backend-Engineering/#practice-m8-l3)
+
+The notification store has an array of previously recorded event IDs in seen. Incoming contains event IDs in arrival order. Return only the new IDs to enqueue, in first-seen order, ignoring repeats within this batch and previous batches. IDs are strings. Do not modify the input.
+
+Start the set with stored IDs. Add an ID immediately when accepting it so a later occurrence in this batch is skipped.
+
+**Check in production** — In production enforce a durable unique constraint on consumer and event ID. Record the receipt and the delivery job in one local transaction before acknowledging the broker.
+
+**Explain it** — What could still duplicate an email after the worker creates just one local job?
+
+The same decision runs in the optional local HTTP fixture via POST /practice/39. The request body is the example JSON. Run `node lab.cjs check 39` on your own attempted file.
+
+## 40 · Select a ready endpoint
+
+[Run the browser assignment](https://anant23452.github.io/Backend-Engineering/#practice-m8-l4)
+
+The client receives nodes in stable order. Keep nodes with ready true and draining false. Pick index turn modulo the eligible count. Return its id or null if none qualify. turn is a nonnegative integer. Missing health information is ineligible.
+
+Filter first, then wrap the counter using the filtered length. A draining replica can still have an open port.
+
+**Check in production** — Use an infrastructure-supported service name or a maintained discovery client. Mark readiness separately from process liveness and bound the lifetime of stale information.
+
+**Explain it** — Why might one caller keep hitting an old replica even after the service registry changes?
+
+The same decision runs in the optional local HTTP fixture via POST /practice/40. The request body is the example JSON. Run `node lab.cjs check 40` on your own attempted file.
+
+## 41 · Plan the inbox response
+
+[Run the browser assignment](https://anant23452.github.io/Backend-Engineering/#practice-m8-l5)
+
+Identity and assembly together take fixed ms. After authorization, history takes history ms, and an independent avatar takes avatar ms in parallel. If fixed plus history exceeds budget return unavailable. Otherwise return full if the avatar also fits, or basic if it does not. All durations are nonnegative integers and equality fits.
+
+Reserve the fixed time first. Only history is required. Parallel durations overlap.
+
+**Check in production** — Carry a deadline, cancel optional work and bound queues. Return the permitted history even if the decorative avatar must use a placeholder.
+
+**Explain it** — Would you apply the same fallback to an unavailable membership decision?
+
+The same decision runs in the optional local HTTP fixture via POST /practice/41. The request body is the example JSON. Run `node lab.cjs check 41` on your own attempted file.
+
+## 42 · Implement the send decision
+
+[Run the browser assignment](https://anant23452.github.io/Backend-Engineering/#practice-m8-l6)
+
+A controller supplies member as a trusted boolean, body as user input and duplicate as the result of checking an identical retry. Return forbidden unless member is true. Then return invalid unless body is a string with 1 to 80 JavaScript code units after trimming. Finally return existing for duplicate true, otherwise create.
+
+Decide permission before sharing retry results. Keep HTTP status codes outside the function.
+
+**Check in production** — Use one application service behind both transports. Enforce authorization and retry identity at commit and map the resulting outcome at the edge.
+
+**Explain it** — What should a Socket.IO handler and an HTTP controller be able to share?
+
+The same decision runs in the optional local HTTP fixture via POST /practice/42. The request body is the example JSON. Run `node lab.cjs check 42` on your own attempted file.
+
+## 43 · Adapt the history store
+
+[Run the browser assignment](https://anant23452.github.io/Backend-Engineering/#practice-m8-l7)
+
+SQL rows have id and body. Document rows have seq and text. For source sql or doc, return an array of objects containing only id and body in ascending numeric ID order. Preserve the input. Return null for other sources. Rows in a supported source use the stated schema and unique numeric IDs.
+
+Map each row into the public shape first. Sort that new array with a numeric comparator. Avoid spreading internal fields.
+
+**Check in production** — Run the same repository contract against each adapter, including ordering, access scope, cursor boundaries and error mappings. Fetch bounded pages in the intended order.
+
+**Explain it** — Why could an in-memory repository pass tests while the database adapter loses a message?
+
+The same decision runs in the optional local HTTP fixture via POST /practice/43. The request body is the example JSON. Run `node lab.cjs check 43` on your own attempted file.
+
+## 44 · Decide an invitation transition
+
+[Run the browser assignment](https://anant23452.github.io/Backend-Engineering/#practice-m8-l8)
+
+The actor must equal recipient. Otherwise return forbidden. If state is not pending return closed. For a pending invitation require expected to equal version or return conflict. For an authorized current command return accepted for accept, declined for decline and invalid for any other action. IDs and versions are positive integers.
+
+Write a small decision table. Check the actor first, then current state, version and action. Return the first applicable outcome.
+
+**Check in production** — Enforce the transition in a version-checked write. Publish the outcome only after commit. Re-read current state on a conflict instead of overwriting it.
+
+**Explain it** — Which rule belongs to the invitation itself and which belongs to the application layer?
+
+The same decision runs in the optional local HTTP fixture via POST /practice/44. The request body is the example JSON. Run `node lab.cjs check 44` on your own attempted file.
+
+## 45 · Advance a room preview
+
+[Run the browser assignment](https://anant23452.github.io/Backend-Engineering/#practice-m8-l9)
+
+The inbox holds applied, the last contiguous room sequence, and preview, the displayed text. A new event has seq and text. Return an object with applied, preview and result. For seq at or below applied preserve both values and set result to duplicate. For a gap preserve both and return gap. Only the next sequence advances both fields with result updated.
+
+Compare with applied plus one. A higher number alone does not prove that all previous events were processed.
+
+**Check in production** — Commit the projection and its checkpoint together. Request missing events from a retained source or rebuild from an authoritative snapshot. Recheck access when reading the projection.
+
+**Explain it** — If a preview only displays the latest message, why would a sequence gap matter?
+
+The same decision runs in the optional local HTTP fixture via POST /practice/45. The request body is the example JSON. Run `node lab.cjs check 45` on your own attempted file.
+
+## 46 · Replay an invitation stream
+
+[Run the browser assignment](https://anant23452.github.io/Backend-Engineering/#practice-m8-l10)
+
+Start at none, version 0. Each event has v and type. Require the next consecutive version starting at 1. Allow opened only from none, then accepted or declined only from pending. Return the final state string or invalid on any gap, duplicate, unknown event or illegal transition. An empty stream returns none.
+
+Walk through every event in order. Check the version before applying the transition. Never sort or silently remove evidence of a broken stream.
+
+**Check in production** — Read authoritative events in stream order, validate their schema and apply pure transitions. Use expected-version append and keep notifications outside rehydration.
+
+**Explain it** — Why does this reader reject a duplicate when the inbox projector ignored one?
+
+The same decision runs in the optional local HTTP fixture via POST /practice/46. The request body is the example JSON. Run `node lab.cjs check 46` on your own attempted file.
+
+## 47 · Choose a rollout destination
+
+[Run the browser assignment](https://anant23452.github.io/Backend-Engineering/#practice-m8-l11)
+
+The simulator assigns one deterministic integer bucket from 0 to 99. Percent is an integer from 0 to 100. Route to v2 when v2Ready is true and bucket is strictly below percent. Otherwise use v1 if v1Ready is true. Return unavailable if the selected route has no allowed healthy destination. This policy never expands the canary on stable failure.
+
+Check the strict boundary at bucket 10 for a 10% canary. Then test an unhealthy canary with a healthy stable version.
+
+**Check in production** — Validate the actual mesh policy and observed traffic. Define fallback explicitly and compare error, latency and saturation signals per version before increasing traffic.
+
+**Explain it** — Why might a real weighted route send a different share than the deterministic classroom model?
+
+The same decision runs in the optional local HTTP fixture via POST /practice/47. The request body is the example JSON. Run `node lab.cjs check 47` on your own attempted file.
+
+## 48 · Classify a delivery incident
+
+[Run the browser assignment](https://anant23452.github.io/Backend-Engineering/#practice-m8-l12)
+
+Given the latest send’s saved flag and queue signals, return storage if saved is not true. Otherwise return caught-up for pending equal to zero. With work waiting return worker if workerUp is not true. For a running worker return lag when oldestSec is at least 30, otherwise in-flight. Counts and seconds are nonnegative integers. This classifies the first investigation, not a proven cause.
+
+A worker can be down with no delayed messages yet. Distinguish an immediate delivery symptom from a capacity alert. Compare 29 and 30 seconds.
+
+**Check in production** — Combine user-visible receipt delay, queue age, worker health and a trace of one known event. Verify recovery by reconciling actual IDs and side effects.
+
+**Explain it** — What evidence would you need if the queue were empty but Bob still saw nothing?
+
+The same decision runs in the optional local HTTP fixture via POST /practice/48. The request body is the example JSON. Run `node lab.cjs check 48` on your own attempted file.
