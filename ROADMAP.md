@@ -80,8 +80,22 @@
 11. [Webhooks and reliable delivery](https://anant23452.github.io/Backend-Engineering/#m6-l11) — Process a duplicate payment event once and recover when the acknowledgement disappears.
 12. [API testing and contract testing](https://anant23452.github.io/Backend-Engineering/#m6-l12) — Catch a broken provider, reproduce a retry and prove one durable write and one visible event.
 
+### Module 7 — Backend Security
+
+1. [Authentication vs. authorization](https://anant23452.github.io/Backend-Engineering/#m7-l1) — Decide who opened a chat, who may read it and what changes when a connection is revoked.
+2. [Sessions, cookies and JWT](https://anant23452.github.io/Backend-Engineering/#m7-l2) — Trace a browser login through two workers and diagnose a session that survives logout.
+3. [Access tokens and refresh tokens](https://anant23452.github.io/Backend-Engineering/#m7-l3) — Recover from an expired request while preventing parallel refreshes from corrupting a session.
+4. [OAuth 2.0 and OpenID Connect](https://anant23452.github.io/Backend-Engineering/#m7-l4) — Follow a provider callback, validate the login transaction and link the right local account.
+5. [RBAC and ABAC](https://anant23452.github.io/Backend-Engineering/#m7-l5) — Combine roles, room relationships and account boundaries in one explainable policy.
+6. [Hashing, encryption and digital signatures](https://anant23452.github.io/Backend-Engineering/#m7-l6) — Choose the right protection for a password, a private export and a signed release.
+7. [TLS and certificate management](https://anant23452.github.io/Backend-Engineering/#m7-l7) — Locate the hop that lost trust and plan a certificate renewal across three chat gateways.
+8. [CORS, CSRF and XSS](https://anant23452.github.io/Backend-Engineering/#m7-l8) — Separate browser read permission, intent on a cookie-backed write and safe rendering of a chat message.
+9. [SQL and NoSQL injection](https://anant23452.github.io/Backend-Engineering/#m7-l9) — Build a fixed query from validated inputs and prove it stays inside the current user’s room.
+10. [SSRF and broken access control](https://anant23452.github.io/Backend-Engineering/#m7-l10) — Authorize a private attachment and restrict where the backend can retrieve its preview.
+11. [Secrets management and IAM](https://anant23452.github.io/Backend-Engineering/#m7-l11) — Give the notification worker one job, limit its permissions and rotate a dependency without losing events.
+12. [OWASP vulnerabilities and secure API design](https://anant23452.github.io/Backend-Engineering/#m7-l12) — Review a private chat export from request to delivery and decide whether it is ready to release.
+
 ### Planned modules
-- 7. Backend Security (12)
 - 8. Microservices & Architecture (12)
 - 9. DevOps & Production Engineering (15)
 - 10. Practical Backend System Design (12)

@@ -18,7 +18,7 @@ async function check(i,load,trace=false){
  try{
   const seed=path=>open(path,require('./database.cjs').loader())
   db=seed(file)
-  if (i >= 16 && i <= 24) {
+  if (i >= 16 && i <= 36) {
     const server = createServer(db,load)
     server.listen(0,'127.0.0.1')
     await once(server,'listening')

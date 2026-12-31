@@ -2,7 +2,9 @@
 
 [Practice on the website](https://anant23452.github.io/Backend-Engineering/#studio) with fictional JSON, in-page checks, a replayable room and no local setup. The material below is optional for contributors.
 
-Tickets 16–24 use the same pure decision functions in a local Node handler and browser exercises. The test suite makes real loopback HTTP requests to POST /practice/16 through /practice/24 with the demo header X-Demo-User set to 1 and application/json fixtures from fixtures.json. Responses envelope the decision as result. These routes model service logic. They do not host external providers or native gRPC infrastructure.
+Tickets 25–36 simulate access and policy decisions using fictional data. Keep real credentials, tokens and private records out of the exercises. No cloud service is contacted.
+
+Tickets 16–36 use the same pure decision functions in a local Node handler and browser exercises. The test suite makes real loopback HTTP requests to POST /practice/16 through /practice/36 with the demo header X-Demo-User set to 1 and application/json fixtures from fixtures.json. Responses envelope the decision as result. These routes model service logic. They do not host external providers or native gRPC infrastructure.
 
 A local backend workshop for a developer mentoring inbox, with HTTP, SQLite, live events, TCP and UDP. Use **Node.js 24**. There are no packages to install. All participants are fictional. Keep this on loopback. The user selector is a fixture and the project has no real login.
 
@@ -26,7 +28,7 @@ node lab.cjs probe
 
 ## Implement a ticket
 
-[Read the 24 tickets](TICKETS.md). Try ticket 02 for a real request retry.
+[Read the 36 tickets](TICKETS.md). Try ticket 02 for a real request retry.
 
 ```sh
 node lab.cjs start 02
@@ -51,7 +53,7 @@ The demo uses the reference code and prints a trace. The serve command substitut
 | node lab.cjs blank NN | Create the signature in work for a new implementation |
 | node lab.cjs check NN | Run the same checks against your own file |
 | node lab.cjs demo NN | Trace the reference solution on disposable data |
-| node lab.cjs serve NN | Use your version of 01, 02, 03, 04, 05, 07, 08, 13, 15 or 16–24 on loopback |
+| node lab.cjs serve NN | Use your version of 01, 02, 03, 04, 05, 07, 08, 13, 15 or 16–36 on loopback |
 | node lab.cjs report | Recheck attempted files, write work/results.json and return nonzero if anything fails |
 
 06, 09, 10, 11, 12 and 14 are standalone engineering drills. Use check or demo. Node.js may print an experimental SQLite warning depending on its version. The WAL exercise deliberately exits a child with status 73. All checks use temporary folders, and close local sockets and databases. Do not run crash.cjs by hand. Only run code you have reviewed.

@@ -554,5 +554,693 @@
       },
       false
     ]
+  ],
+  "25": [
+    [
+      "Former member",
+      {
+        "viewer": 3,
+        "members": [
+          1,
+          2
+        ],
+        "claimedUser": 1
+      },
+      403
+    ],
+    [
+      "No session",
+      {
+        "viewer": null,
+        "members": [
+          1,
+          2
+        ],
+        "claimedUser": 1
+      },
+      401
+    ],
+    [
+      "Active member",
+      {
+        "viewer": 1,
+        "members": [
+          1,
+          2
+        ],
+        "claimedUser": 3
+      },
+      200
+    ],
+    [
+      "Room archived",
+      {
+        "viewer": 2,
+        "members": []
+      },
+      403
+    ]
+  ],
+  "26": [
+    [
+      "Absolute limit",
+      {
+        "now": 60,
+        "idleEnd": 70,
+        "absoluteEnd": 60,
+        "revoked": false
+      },
+      "login"
+    ],
+    [
+      "Recently active",
+      {
+        "now": 25,
+        "idleEnd": 29,
+        "absoluteEnd": 90,
+        "revoked": false
+      },
+      "active"
+    ],
+    [
+      "Idle boundary",
+      {
+        "now": 30,
+        "idleEnd": 30,
+        "absoluteEnd": 65,
+        "revoked": false
+      },
+      "login"
+    ],
+    [
+      "Logged out",
+      {
+        "now": 5,
+        "idleEnd": 30,
+        "absoluteEnd": 65,
+        "revoked": true
+      },
+      "login"
+    ]
+  ],
+  "27": [
+    [
+      "Concurrent tabs",
+      {
+        "disabled": false,
+        "valid": false,
+        "grant": true,
+        "inFlight": true
+      },
+      "wait"
+    ],
+    [
+      "Session disabled",
+      {
+        "disabled": true,
+        "valid": true,
+        "grant": true,
+        "inFlight": false
+      },
+      "login"
+    ],
+    [
+      "First renewal",
+      {
+        "disabled": false,
+        "valid": false,
+        "grant": true,
+        "inFlight": false
+      },
+      "renew"
+    ],
+    [
+      "No grant",
+      {
+        "disabled": false,
+        "valid": false,
+        "grant": false,
+        "inFlight": false
+      },
+      "login"
+    ],
+    [
+      "Still usable",
+      {
+        "disabled": false,
+        "valid": true,
+        "grant": false,
+        "inFlight": false
+      },
+      "use"
+    ]
+  ],
+  "28": [
+    [
+      "Different tab",
+      {
+        "state": "B",
+        "expected": "A",
+        "used": false,
+        "verified": true,
+        "nonceOK": true
+      },
+      "reject"
+    ],
+    [
+      "Correct response",
+      {
+        "state": "A",
+        "expected": "A",
+        "used": false,
+        "verified": true,
+        "nonceOK": true
+      },
+      "establish"
+    ],
+    [
+      "Consumed",
+      {
+        "state": "A",
+        "expected": "A",
+        "used": true,
+        "verified": true,
+        "nonceOK": true
+      },
+      "reject"
+    ],
+    [
+      "Wrong nonce",
+      {
+        "state": "A",
+        "expected": "A",
+        "used": false,
+        "verified": true,
+        "nonceOK": false
+      },
+      "reject"
+    ],
+    [
+      "Unverified",
+      {
+        "state": "A",
+        "expected": "A",
+        "used": false,
+        "verified": false,
+        "nonceOK": true
+      },
+      "reject"
+    ],
+    [
+      "Missing state",
+      {
+        "expected": "",
+        "state": "",
+        "used": false,
+        "verified": true,
+        "nonceOK": true
+      },
+      "reject"
+    ]
+  ],
+  "29": [
+    [
+      "Different organization",
+      {
+        "role": "reviewer",
+        "actorOrg": "A",
+        "roomOrg": "B",
+        "assigned": true,
+        "suspended": false
+      },
+      false
+    ],
+    [
+      "Assigned here",
+      {
+        "role": "reviewer",
+        "actorOrg": "A",
+        "roomOrg": "A",
+        "assigned": true,
+        "suspended": false
+      },
+      true
+    ],
+    [
+      "Suspended",
+      {
+        "role": "reviewer",
+        "actorOrg": "A",
+        "roomOrg": "A",
+        "assigned": true,
+        "suspended": true
+      },
+      false
+    ],
+    [
+      "Unassigned",
+      {
+        "role": "reviewer",
+        "actorOrg": "A",
+        "roomOrg": "A",
+        "assigned": false,
+        "suspended": false
+      },
+      false
+    ],
+    [
+      "Missing organization",
+      {
+        "role": "reviewer",
+        "assigned": true,
+        "suspended": false
+      },
+      false
+    ],
+    [
+      "Wrong role",
+      {
+        "role": "member",
+        "actorOrg": "A",
+        "roomOrg": "A",
+        "assigned": true,
+        "suspended": false
+      },
+      false
+    ]
+  ],
+  "30": [
+    [
+      "Private archive",
+      {
+        "purpose": "private-export"
+      },
+      "authenticated-encryption"
+    ],
+    [
+      "Sign-in",
+      {
+        "purpose": "password"
+      },
+      "password-hash"
+    ],
+    [
+      "Public release",
+      {
+        "purpose": "release"
+      },
+      "signature"
+    ],
+    [
+      "Shared event",
+      {
+        "purpose": "internal-event"
+      },
+      "mac"
+    ],
+    [
+      "Unclassified",
+      {
+        "purpose": "unknown"
+      },
+      "reject"
+    ]
+  ],
+  "31": [
+    [
+      "Wrong service name",
+      {
+        "trusted": true,
+        "nameOK": false,
+        "validNow": true,
+        "daysLeft": 60
+      },
+      "block"
+    ],
+    [
+      "Healthy",
+      {
+        "trusted": true,
+        "nameOK": true,
+        "validNow": true,
+        "daysLeft": 45
+      },
+      "ready"
+    ],
+    [
+      "Warning boundary",
+      {
+        "trusted": true,
+        "nameOK": true,
+        "validNow": true,
+        "daysLeft": 14
+      },
+      "renew"
+    ],
+    [
+      "No trust path",
+      {
+        "trusted": false,
+        "nameOK": true,
+        "validNow": true,
+        "daysLeft": 17
+      },
+      "block"
+    ],
+    [
+      "Outside validity",
+      {
+        "trusted": true,
+        "nameOK": true,
+        "validNow": false,
+        "daysLeft": 0
+      },
+      "block"
+    ],
+    [
+      "No expiry metric",
+      {
+        "trusted": true,
+        "nameOK": true,
+        "validNow": true
+      },
+      "block"
+    ]
+  ],
+  "32": [
+    [
+      "Missing intent proof",
+      {
+        "sessionOK": true,
+        "origin": "https://app.example.test",
+        "member": true
+      },
+      403
+    ],
+    [
+      "Approved update",
+      {
+        "sessionOK": true,
+        "origin": "https://app.example.test",
+        "member": true,
+        "csrfOK": true
+      },
+      204
+    ],
+    [
+      "Different app",
+      {
+        "sessionOK": true,
+        "origin": "https://preview.example.test",
+        "csrfOK": true,
+        "member": true
+      },
+      403
+    ],
+    [
+      "Logged out",
+      {
+        "sessionOK": false
+      },
+      401
+    ],
+    [
+      "Removed member",
+      {
+        "sessionOK": true,
+        "origin": "https://app.example.test",
+        "csrfOK": true,
+        "member": false
+      },
+      403
+    ]
+  ],
+  "33": [
+    [
+      "Structured tag",
+      {
+        "room": 7,
+        "tag": [
+          "review"
+        ],
+        "limit": 5
+      },
+      null
+    ],
+    [
+      "First page",
+      {
+        "room": 7,
+        "tag": "help",
+        "limit": 1
+      },
+      {
+        "room": 7,
+        "tag": "help",
+        "limit": 1
+      }
+    ],
+    [
+      "Discard UI fields",
+      {
+        "room": 7,
+        "tag": "review",
+        "limit": 30,
+        "theme": "blue"
+      },
+      {
+        "room": 7,
+        "tag": "review",
+        "limit": 30
+      }
+    ],
+    [
+      "Oversized page",
+      {
+        "room": 7,
+        "tag": "help",
+        "limit": 31
+      },
+      null
+    ],
+    [
+      "Wrong identifier type",
+      {
+        "room": "7",
+        "tag": "help",
+        "limit": 8
+      },
+      null
+    ],
+    [
+      "Missing limit",
+      {
+        "room": 7,
+        "tag": "review"
+      },
+      null
+    ]
+  ],
+  "34": [
+    [
+      "Different room",
+      {
+        "member": true,
+        "sameRoom": false,
+        "provider": "images",
+        "egressOK": true,
+        "redirected": false
+      },
+      "hidden"
+    ],
+    [
+      "Authorized image",
+      {
+        "member": true,
+        "sameRoom": true,
+        "provider": "images",
+        "egressOK": true,
+        "redirected": false
+      },
+      "preview"
+    ],
+    [
+      "Unlisted integration",
+      {
+        "member": true,
+        "sameRoom": true,
+        "provider": "legacy",
+        "egressOK": true,
+        "redirected": false
+      },
+      "blocked"
+    ],
+    [
+      "Destination changed",
+      {
+        "member": true,
+        "sameRoom": true,
+        "provider": "cards",
+        "egressOK": true,
+        "redirected": true
+      },
+      "blocked"
+    ],
+    [
+      "Missing network policy",
+      {
+        "member": true,
+        "sameRoom": true,
+        "provider": "cards",
+        "redirected": false
+      },
+      "blocked"
+    ],
+    [
+      "Former member",
+      {
+        "member": false,
+        "sameRoom": true
+      },
+      "hidden"
+    ]
+  ],
+  "35": [
+    [
+      "Other environment",
+      {
+        "actor": "mailer",
+        "action": "send",
+        "resource": "chat-notices",
+        "environment": "staging",
+        "target": "prod",
+        "denied": false
+      },
+      false
+    ],
+    [
+      "Allowed delivery",
+      {
+        "actor": "mailer",
+        "action": "send",
+        "resource": "chat-notices",
+        "environment": "prod",
+        "target": "prod",
+        "denied": false
+      },
+      true
+    ],
+    [
+      "Organization denial",
+      {
+        "actor": "mailer",
+        "action": "send",
+        "resource": "chat-notices",
+        "environment": "prod",
+        "target": "prod",
+        "denied": true
+      },
+      false
+    ],
+    [
+      "Different action",
+      {
+        "actor": "mailer",
+        "action": "manage",
+        "resource": "chat-notices",
+        "environment": "prod",
+        "target": "prod",
+        "denied": false
+      },
+      false
+    ],
+    [
+      "Other worker",
+      {
+        "actor": "inbox",
+        "action": "send",
+        "resource": "chat-notices",
+        "environment": "staging",
+        "target": "staging",
+        "denied": false
+      },
+      false
+    ],
+    [
+      "Different resource",
+      {
+        "actor": "mailer",
+        "action": "send",
+        "resource": "billing",
+        "environment": "prod",
+        "target": "prod",
+        "denied": false
+      },
+      false
+    ]
+  ],
+  "36": [
+    [
+      "Read only",
+      {
+        "signedIn": true,
+        "canExport": false,
+        "sameRoom": true,
+        "format": "summary",
+        "quotaOK": true
+      },
+      403
+    ],
+    [
+      "Signed out",
+      {
+        "signedIn": false
+      },
+      401
+    ],
+    [
+      "Wrong room",
+      {
+        "signedIn": true,
+        "canExport": true,
+        "sameRoom": false,
+        "format": "summary",
+        "quotaOK": true
+      },
+      404
+    ],
+    [
+      "Unknown format",
+      {
+        "signedIn": true,
+        "canExport": true,
+        "sameRoom": true,
+        "format": "full",
+        "quotaOK": true
+      },
+      400
+    ],
+    [
+      "Budget exhausted",
+      {
+        "signedIn": true,
+        "canExport": true,
+        "sameRoom": true,
+        "format": "summary",
+        "quotaOK": false
+      },
+      429
+    ],
+    [
+      "Accepted",
+      {
+        "signedIn": true,
+        "canExport": true,
+        "sameRoom": true,
+        "format": "summary",
+        "quotaOK": true
+      },
+      202
+    ]
   ]
 }

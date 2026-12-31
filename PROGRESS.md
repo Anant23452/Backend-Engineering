@@ -1,6 +1,6 @@
 # Course availability
 
-All 62 lessons in Modules 1–6 are ready. Modules 7–10 are planned. Study progress stays in browser storage and can be exported through Revision.
+All 74 lessons in Modules 1–7 are ready. Modules 8–10 are planned. Study progress stays in browser storage and can be exported through Revision.
 
 - [x] Module 1 — Performance Optimization · 7 lessons
 - [x] Module 2 — Scalability and Infrastructure · 6 lessons
@@ -8,5 +8,6 @@ All 62 lessons in Modules 1–6 are ready. Modules 7–10 are planned. Study pro
 - [x] Module 4 — Distributed Systems and Resilience · 14 lessons
 - [x] Module 5 — Database Engineering · 12 lessons
 - [x] Module 6 — API Design & Communication · 12 lessons ready
+- [x] Module 7 — Backend Security · 12 lessons ready
 
-The browser workshop includes 62 practice sets. Optional Node exercises cover 24 tickets, with 38 additional field assignments.
+The browser workshop includes 74 practice sets. Optional Node exercises cover 36 tickets, with 38 additional field assignments.

@@ -12,10 +12,11 @@ Open **index.html** in a browser. The complete course runs offline without a net
 | Distributed systems and resilience | 14 | [Consistency](index.html#m4-l1) |
 | Database engineering | 12 | [SQL vs. NoSQL](index.html#m5-l1) |
 | API design and communication | 12 | [HTTP and HTTPS](index.html#m6-l1) |
+| Backend security | 12 | [Authentication vs. authorization](index.html#m7-l1) |
 
 ## Practice in the browser
 
-[Start PairDesk](https://anant23452.github.io/Backend-Engineering/#practice-m6-l6). Choose Practice to the left of Lesson in any of the 62 chapters. Change the dummy input, fix the JavaScript and run the built-in cases. Your progress stays in this browser. No downloads, accounts or setup are required.
+[Start PairDesk](https://anant23452.github.io/Backend-Engineering/#practice-m7-l1). Choose Practice to the left of Lesson in any of the 74 chapters. Change the dummy input, fix the JavaScript and run the built-in cases. Your progress stays in this browser. No downloads, accounts or setup are required.
 
 ## Optional Node.js implementation
 
@@ -27,7 +28,24 @@ node lab.cjs test
 node lab.cjs serve
 ```
 
-The workshop includes [24 checked exercises](PairDesk/TICKETS.md) and [38 earlier assignments](FIELDWORK.md). Use the revision export to back up your notes, drafts and imported local check results. Keep backups private.
+The workshop includes [36 checked exercises](PairDesk/TICKETS.md) and [38 earlier assignments](FIELDWORK.md). Use the revision export to back up your notes, drafts and imported local check results. Keep backups private.
+
+## Backend Security
+
+Trace a private DevTinder chat through identity, permissions, storage and delivery. Use fictional data only. Each lesson includes three flowcharts, a request simulation, a decision simulator, a numerical lab, an editable PairDesk assignment, ten quiz questions and five interview questions. [Instructor references](07-security/REFERENCES.md)
+
+1. [Authentication vs. authorization](https://anant23452.github.io/Backend-Engineering/#m7-l1) — Decide who opened a chat, who may read it and what changes when a connection is revoked.
+2. [Sessions, cookies and JWT](https://anant23452.github.io/Backend-Engineering/#m7-l2) — Trace a browser login through two workers and diagnose a session that survives logout.
+3. [Access tokens and refresh tokens](https://anant23452.github.io/Backend-Engineering/#m7-l3) — Recover from an expired request while preventing parallel refreshes from corrupting a session.
+4. [OAuth 2.0 and OpenID Connect](https://anant23452.github.io/Backend-Engineering/#m7-l4) — Follow a provider callback, validate the login transaction and link the right local account.
+5. [RBAC and ABAC](https://anant23452.github.io/Backend-Engineering/#m7-l5) — Combine roles, room relationships and account boundaries in one explainable policy.
+6. [Hashing, encryption and digital signatures](https://anant23452.github.io/Backend-Engineering/#m7-l6) — Choose the right protection for a password, a private export and a signed release.
+7. [TLS and certificate management](https://anant23452.github.io/Backend-Engineering/#m7-l7) — Locate the hop that lost trust and plan a certificate renewal across three chat gateways.
+8. [CORS, CSRF and XSS](https://anant23452.github.io/Backend-Engineering/#m7-l8) — Separate browser read permission, intent on a cookie-backed write and safe rendering of a chat message.
+9. [SQL and NoSQL injection](https://anant23452.github.io/Backend-Engineering/#m7-l9) — Build a fixed query from validated inputs and prove it stays inside the current user’s room.
+10. [SSRF and broken access control](https://anant23452.github.io/Backend-Engineering/#m7-l10) — Authorize a private attachment and restrict where the backend can retrieve its preview.
+11. [Secrets management and IAM](https://anant23452.github.io/Backend-Engineering/#m7-l11) — Give the notification worker one job, limit its permissions and rotate a dependency without losing events.
+12. [OWASP vulnerabilities and secure API design](https://anant23452.github.io/Backend-Engineering/#m7-l12) — Review a private chat export from request to delivery and decide whether it is ready to release.
 
 ## API Design and Communication
 
@@ -64,7 +82,7 @@ The 12 lessons pair a DevTinder case with an editable SQLite lab, a model, a num
 
 ## Earlier case studies
 
-All 62 available chapters include inline examples and practice. Three Module 4 lessons follow one DevTinder chat message through storage, delivery, overload and recovery. Open any topic for its explanations, diagrams, simulations and lab. Choose Questions to test yourself. The overview includes the skills flowchart and the revision deck.
+All 74 available chapters include inline examples and practice. Three Module 4 lessons follow one DevTinder chat message through storage, delivery, overload and recovery. Open any topic for its explanations, diagrams, simulations and lab. Choose Questions to test yourself. The overview includes the skills flowchart and the revision deck.
 
 - [Service communication](https://anant23452.github.io/Backend-Engineering/#m4-l3) follows a message and notification job through a simulated worker crash. Try [jobs.mjs](04-distributed/03-lesson/code/jobs.mjs).
 - [Rate limiting and throttling](https://anant23452.github.io/Backend-Engineering/#m4-l8) compares calendar windows, rolling logs and token buckets. Try the [two-client Redis lab](04-distributed/08-lesson/Notes.md).

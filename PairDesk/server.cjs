@@ -39,7 +39,7 @@ function createServer(db,load,{log=false}={}){
       if(![1,2,3].includes(user))return fail(400,'Choose X-Demo-User 1, 2 or 3')
       // The optional workshop passes fictional values through the same decision
       // functions as the browser. Only the bundled functions are executed here.
-      const ticket = /^\/practice\/(1[6-9]|2[0-4])$/.exec(path)
+      const ticket = /^\/practice\/(1[6-9]|2[0-9]|3[0-6])$/.exec(path)
       if (ticket) {
         if (req.method !== 'POST') return fail(405,'Use POST',{Allow:'POST'})
         if (req.headers['content-type']?.split(';')[0].trim() !== 'application/json')

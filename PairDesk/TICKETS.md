@@ -592,3 +592,171 @@ Compare the IDs and both side-effect counts. Change one observation at a time to
 **Explain it** — How can two successful responses hide a duplicate write?
 
 The same decision runs in the optional local HTTP fixture via POST /practice/24. The request body is the example JSON. Run `node lab.cjs check 24` on your own attempted file.
+
+## 25 · Decide whether Alice may read
+
+[Run the browser assignment](https://anant23452.github.io/Backend-Engineering/#practice-m7-l1)
+
+A trusted session resolver supplies viewer, a positive integer or null. A repository supplies active member IDs in members. Return 401 for no viewer, 403 for a signed-in nonmember and 200 for an active member. Ignore claimedUser from the client.
+
+Look up viewer in members. Compare the first case with the valid room before changing the status logic.
+
+**Check in production** — Build the viewer from server-side authentication middleware. Fetch messages only inside the authorized room scope. Recheck socket activity after membership changes.
+
+**Explain it** — What can still go wrong if you only check membership at join time?
+
+The same decision runs in the optional local HTTP fixture via POST /practice/25. The request body is the example JSON. Run `node lab.cjs check 25` on your own attempted file.
+
+## 26 · Check both session clocks
+
+[Run the browser assignment](https://anant23452.github.io/Backend-Engineering/#practice-m7-l2)
+
+A server record has absoluteEnd and idleEnd in seconds on the same clock as now. Return active only when revoked is false and now precedes both limits. Otherwise return login. Times in this exercise are finite nonnegative integers.
+
+Draw two vertical lines for the deadlines. Equality with either means the session has expired.
+
+**Check in production** — Validate server state on each protected operation. Extend an idle deadline only for permitted activity and keep the original absolute limit.
+
+**Explain it** — Why can the browser still have a cookie when the server rejects it?
+
+The same decision runs in the optional local HTTP fixture via POST /practice/26. The request body is the example JSON. Run `node lab.cjs check 26` on your own attempted file.
+
+## 27 · Route the next auth action
+
+[Run the browser assignment](https://anant23452.github.io/Backend-Engineering/#practice-m7-l3)
+
+Given a validated client state, return use if the access token is still valid. If the refresh grant is absent or revoked return login when renewal is needed. Otherwise return wait if this session already has a renewal in progress, or renew if it does not. A disabled session always returns login.
+
+Check disabled first, then access validity, then the refresh grant and in-flight flag.
+
+**Check in production** — Use one in-flight operation per session. Rotate refresh credentials atomically at the authorization server and cap the original request replay.
+
+**Explain it** — What should happen when a timed-out refresh actually completed on the server?
+
+The same decision runs in the optional local HTTP fixture via POST /practice/27. The request body is the example JSON. Run `node lab.cjs check 27` on your own attempted file.
+
+## 28 · Finish the right login
+
+[Run the browser assignment](https://anant23452.github.io/Backend-Engineering/#practice-m7-l4)
+
+An OIDC library reports verified and nonceOK. The server has already checked that the transaction belongs to this browser. Return reject for used transactions, missing or mismatched state, failed verification or a failed nonce check. Otherwise return establish. State values are strings.
+
+Check the pending transaction before accepting the library result. A match against an empty expected value is meaningless.
+
+**Check in production** — Use a supported OIDC client for the code exchange and token validation. Atomically consume each correlated transaction once. Establish a fresh local session only after success.
+
+**Explain it** — What identifies the same person across two sign-ins from one issuer?
+
+The same decision runs in the optional local HTTP fixture via POST /practice/28. The request body is the example JSON. Run `node lab.cjs check 28` on your own attempted file.
+
+## 29 · Scope a moderation decision
+
+[Run the browser assignment](https://anant23452.github.io/Backend-Engineering/#practice-m7-l5)
+
+A reviewer may see a reported message only when role is reviewer, actorOrg matches roomOrg, assigned is true and suspended is false. Attributes come from trusted stores. Return a Boolean and deny incomplete cases. Organization IDs are nonempty strings.
+
+One role grants eligibility. Every remaining condition narrows it. Avoid accepting two missing organization fields as a match.
+
+**Check in production** — Retrieve role, assignment, organization and account status from controlled sources. Apply the same policy to list, detail, export and live routes.
+
+**Explain it** — How could a list still reveal a denied room without showing its messages?
+
+The same decision runs in the optional local HTTP fixture via POST /practice/29. The request body is the example JSON. Run `node lab.cjs check 29` on your own attempted file.
+
+## 30 · Choose a protection by purpose
+
+[Run the browser assignment](https://anant23452.github.io/Backend-Engineering/#practice-m7-l6)
+
+Return password-hash for password, authenticated-encryption for private-export, signature for release, mac for internal-event and reject for anything else. The input names the purpose only. Never enter a real password or key.
+
+Ask whether the original must be recovered and whether every verifier can also create a valid tag.
+
+**Check in production** — Use established libraries and managed keys. Password verification, confidential storage and proof of origin are different operations. This exercise selects a policy only.
+
+**Explain it** — If a signed document is public, what prevents a reader from seeing its contents?
+
+The same decision runs in the optional local HTTP fixture via POST /practice/30. The request body is the example JSON. Run `node lab.cjs check 30` on your own attempted file.
+
+## 31 · Check the gateway fleet
+
+[Run the browser assignment](https://anant23452.github.io/Backend-Engineering/#practice-m7-l7)
+
+Each fictional gateway reports trusted, nameOK and validNow as booleans from a TLS client, plus daysLeft as an integer. Return block when any check is missing or false, or daysLeft is missing, noninteger or negative. Otherwise return renew for 14 days or less and ready above 14. Zero means under one full day.
+
+Check hard failures before looking at the warning threshold.
+
+**Check in production** — Use your platform’s TLS validator. Inspect the certificate served by every region using the expected server name. Track expiry separately from handshake failures.
+
+**Explain it** — Can an unexpired certificate still fail validation?
+
+The same decision runs in the optional local HTTP fixture via POST /practice/31. The request body is the example JSON. Run `node lab.cjs check 31` on your own attempted file.
+
+## 32 · Guard a cookie-backed update
+
+[Run the browser assignment](https://anant23452.github.io/Backend-Engineering/#practice-m7-l8)
+
+For this private browser-only POST, return 401 when sessionOK is not true. Otherwise require origin to be exactly https://app.example.test and csrfOK to be true, or return 403. Finally require member to be true for 204, else 403. Flags are trusted middleware results.
+
+A known origin does not replace a validated request token. Keep membership independent.
+
+**Check in production** — Restrict credentialed reads to approved origins, require a CSRF defense on cookie-based changes, then authorize the room. Render message bodies as text.
+
+**Explain it** — If the browser cannot read a response, what evidence tells you whether the update happened?
+
+The same decision runs in the optional local HTTP fixture via POST /practice/32. The request body is the example JSON. Run `node lab.cjs check 32` on your own attempted file.
+
+## 33 · Build a safe message search
+
+[Run the browser assignment](https://anant23452.github.io/Backend-Engineering/#practice-m7-l9)
+
+Return null unless room is a positive safe integer, tag is exactly help or review, and limit is an integer from 1 to 30. Otherwise return an object with just room, tag and limit. Discard extra keys. Here room has already passed a membership check.
+
+Check types before using a value. Construct a new object with the allowed fields only.
+
+**Check in production** — Bind values in SQL. Construct a fixed filter in MongoDB using validated primitives. Keep access scope and ordering under server control.
+
+**Explain it** — Which protection still matters after every input has the right type?
+
+The same decision runs in the optional local HTTP fixture via POST /practice/33. The request body is the example JSON. Run `node lab.cjs check 33` on your own attempted file.
+
+## 34 · Decide whether to fetch a preview
+
+[Run the browser assignment](https://anant23452.github.io/Backend-Engineering/#practice-m7-l10)
+
+A verified viewer asks for a file. Check member and sameRoom first. Unless both are true return hidden. Only the cards and images providers are supported. For any other provider or unless egressOK is true and redirected is false, return blocked. Otherwise return preview. These are simulated decisions, no network calls.
+
+An approved provider does not grant permission to read the file. Check file visibility before inspecting delivery details.
+
+**Check in production** — Scope the lookup to the actor and room. Use a managed client with a fixed provider mapping, verified TLS, restricted network destinations and bounded responses. Reject redirects for this feature.
+
+**Explain it** — How would you prove a hidden file triggered no external work?
+
+The same decision runs in the optional local HTTP fixture via POST /practice/34. The request body is the example JSON. Run `node lab.cjs check 34` on your own attempted file.
+
+## 35 · Limit the mail worker
+
+[Run the browser assignment](https://anant23452.github.io/Backend-Engineering/#practice-m7-l11)
+
+A fictional notification job needs only the mailer identity, send action, its own environment and the chat-notices resource. Allow staging or prod when target equals environment. Return false for any other input or if denied is anything except false. Return a boolean. All labels are simulated.
+
+Check the explicit denial and the full combination of actor, action, resource and environment.
+
+**Check in production** — Use a workload identity and narrowly scoped grants. A secret reference is a name. Reading a secret and invoking a service can require separate authorizations.
+
+**Explain it** — How would you explain an access denial when the role already has an allow?
+
+The same decision runs in the optional local HTTP fixture via POST /practice/35. The request body is the example JSON. Run `node lab.cjs check 35` on your own attempted file.
+
+## 36 · Review a private export
+
+[Run the browser assignment](https://anant23452.github.io/Backend-Engineering/#practice-m7-l12)
+
+Return the first applicable outcome. If signedIn is not true return 401. If canExport is not true return 403. If sameRoom is not true return 404. Only format summary is supported, otherwise return 400. Require quotaOK to be true, otherwise return 429. Return 202 only for an accepted job. Treat all flags as trusted policy results.
+
+Decide in order. A signed-in member can read a conversation without having permission to export it.
+
+**Check in production** — Enforce current object and operation access. Reserve capacity and persist a job atomically. Recheck access at download and project only approved fields.
+
+**Explain it** — How would you prove that a rejected export created no job?
+
+The same decision runs in the optional local HTTP fixture via POST /practice/36. The request body is the example JSON. Run `node lab.cjs check 36` on your own attempted file.
